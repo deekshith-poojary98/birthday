@@ -469,13 +469,13 @@ function setFavicon() {
     }
 }
 
-// Check if it's birthday (December 24th)
+// Check if it's birthday (December 23th)
 function checkBirthday() {
     const today = new Date();
     const month = today.getMonth() + 1; // 0-11, so +1 for 1-12
     const day = today.getDate();
     
-    if (month === 12 && day === 24) {
+    if (month === 12 && day === 23) {
         const age = calculateAge();
         showBirthdayOverlay(age);
     }
@@ -491,7 +491,7 @@ function calculateAge() {
     // If birthday hasn't occurred yet this year, subtract 1
     const month = today.getMonth() + 1;
     const day = today.getDate();
-    if (month < 12 || (month === 12 && day < 24)) {
+    if (month < 12 || (month === 12 && day < 23)) {
         age = age - 1;
     }
     
