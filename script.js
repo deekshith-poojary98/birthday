@@ -652,6 +652,9 @@ document.addEventListener('DOMContentLoaded', function() {
     // Check for birthday
     checkBirthday();
     
+    // Set footer year dynamically
+    setFooterYear();
+    
     // Add funny hover effect to logo
     const logo = document.querySelector('.logo');
     if (logo) {
@@ -788,6 +791,13 @@ window.addEventListener('scroll', function() {
         hero.style.transform = `translateY(${scrolled * 0.5}px)`;
     }
 });
+
+// Set footer year dynamically
+function setFooterYear() {
+    const el = document.getElementById('footerYear');
+    if (!el) return;
+    el.textContent = new Date().getFullYear();
+}
 
 // Add active navigation link highlighting
 function initActiveNavLink() {
