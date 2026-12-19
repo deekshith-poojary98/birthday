@@ -3,19 +3,400 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dr. Sriii - Sleep Medicine & Nutritional Wellness Specialist</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👩‍⚕️</text></svg>" id="favicon">
+    <title>Dr. Sriii - Sleep Medicine &amp; Nutritional Wellness Specialist</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23ffd93d' stroke='%232b2118' stroke-width='6'/%3E%3Cpath d='M30 28 V48 C30 62 54 62 54 48 V28 M42 60 V72 C42 82 68 82 68 66 V56' fill='none' stroke='%232b2118' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='50' r='8' fill='%23ff8fab' stroke='%232b2118' stroke-width='5'/%3E%3C/svg%3E" id="favicon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&amp;family=Patrick+Hand&amp;family=Caveat:wght@500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Hand-drawn SVG Doodle Library -->
+    <svg class="svg-defs" aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+        <defs>
+            <filter id="sketch" x="-20%" y="-20%" width="140%" height="140%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" result="noise" seed="3"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+
+            <!-- Stethoscope -->
+            <symbol id="doodle-stethoscope" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                    <path d="M26 18 C20 18 20 28 24 30 V48 C24 68 58 68 58 48 V30 C62 28 62 18 56 18"/>
+                    <circle cx="26" cy="18" r="5" fill="#ff8fab"/>
+                    <circle cx="56" cy="18" r="5" fill="#ff8fab"/>
+                    <path d="M41 64 V76 C41 88 76 88 76 66 V54"/>
+                    <circle cx="76" cy="46" r="12" fill="#7dd3fc"/>
+                    <circle cx="76" cy="46" r="5" fill="#fff"/>
+                </g>
+            </symbol>
+
+            <!-- Doctor Coat / Cap Badge -->
+            <symbol id="doodle-doctor" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 42 L30 20 H70 L80 42 Z" fill="#fff"/>
+                    <ellipse cx="50" cy="44" rx="34" ry="8" fill="#7dd3fc"/>
+                    <path d="M26 48 C24 72 36 84 50 84 C64 84 76 72 74 48 Z" fill="#fff1cf"/>
+                    <path d="M36 60 C38 64 42 64 44 60 M56 60 C58 64 62 64 64 60" fill="none"/>
+                    <path d="M44 72 Q50 78 56 72" fill="none"/>
+                    <path d="M50 24 V36 M44 30 H56" stroke="#ff5d5d" stroke-width="5"/>
+                </g>
+            </symbol>
+
+            <!-- Female Doctor (portrait) -->
+            <symbol id="doodle-woman-doctor" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- long hair behind -->
+                    <path d="M19 56 C14 22 32 8 50 8 C68 8 86 22 81 56 C81 72 77 82 72 90 L28 90 C23 82 19 72 19 56 Z" fill="#5a3a2a"/>
+                    <!-- bun -->
+                    <circle cx="50" cy="9" r="8" fill="#5a3a2a"/>
+                    <!-- white coat -->
+                    <path d="M10 100 C10 82 28 76 50 76 C72 76 90 82 90 100 Z" fill="#fff"/>
+                    <path d="M40 77 L50 92 L60 77" fill="#7dd3fc"/>
+                    <!-- neck -->
+                    <path d="M43 66 V78 C46 82 54 82 57 78 V66 Z" fill="#ffd9b8"/>
+                    <!-- face -->
+                    <ellipse cx="50" cy="48" rx="22" ry="25" fill="#ffd9b8"/>
+                    <!-- fringe -->
+                    <path d="M28 46 C26 26 44 20 54 26 C64 22 76 30 72 46 C66 38 52 34 40 34 C34 36 30 40 28 46 Z" fill="#5a3a2a"/>
+                    <!-- hair clip -->
+                    <path d="M68 28 L74 22 M70 33 L77 29" stroke="#ff8fab" stroke-width="5"/>
+                    <!-- eyes -->
+                    <ellipse cx="41" cy="50" rx="3" ry="4" fill="#2b2118" stroke="none"/>
+                    <ellipse cx="59" cy="50" rx="3" ry="4" fill="#2b2118" stroke="none"/>
+                    <path d="M36 43 Q41 40 46 43 M54 43 Q59 40 64 43" fill="none" stroke-width="2.5"/>
+                    <!-- blush + smile -->
+                    <circle cx="35" cy="58" r="4" fill="#ff8fab" stroke="none" opacity="0.8"/>
+                    <circle cx="65" cy="58" r="4" fill="#ff8fab" stroke="none" opacity="0.8"/>
+                    <path d="M43 61 Q50 69 57 61" fill="none"/>
+                    <!-- stethoscope -->
+                    <path d="M30 80 C28 96 72 96 70 80" fill="none" stroke-width="3.5"/>
+                    <circle cx="50" cy="94" r="5" fill="#ffd93d"/>
+                    <!-- red cross badge -->
+                    <path d="M78 86 V94 M74 90 H82" stroke="#ff5d5d" stroke-width="3.5"/>
+                </g>
+            </symbol>
+
+            <!-- Pillow + Zzz -->
+            <symbol id="doodle-pillow" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 38 C22 44 78 44 86 38 C82 52 82 68 86 80 C76 74 24 74 14 80 C18 68 18 52 14 38 Z" fill="#c4b5fd"/>
+                    <path d="M24 50 H40 M24 66 H34" stroke-width="3" opacity="0.6"/>
+                    <path d="M56 14 H72 L56 30 H72" fill="none" stroke-width="4"/>
+                    <path d="M76 8 H86 L76 18 H86" fill="none" stroke-width="3.5"/>
+                </g>
+            </symbol>
+
+            <!-- Pizza Slice -->
+            <symbol id="doodle-pizza" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 26 C38 14 66 14 86 28 L50 90 Z" fill="#ffd93d"/>
+                    <path d="M14 24 C36 10 68 10 90 26 C88 34 82 36 78 34 C60 22 40 22 22 33 C16 36 12 31 14 24 Z" fill="#ffb366"/>
+                    <circle cx="46" cy="44" r="7" fill="#ff5d5d"/>
+                    <circle cx="62" cy="54" r="6" fill="#ff5d5d"/>
+                    <circle cx="46" cy="66" r="5.5" fill="#ff5d5d"/>
+                    <path d="M34 52 C34 60 30 62 30 66" fill="none" stroke="#ffd93d" stroke-width="4"/>
+                </g>
+            </symbol>
+
+            <!-- Burger -->
+            <symbol id="doodle-burger" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 46 C16 20 84 20 84 46 Z" fill="#ffb366"/>
+                    <path d="M36 30 L38 32 M50 26 L52 28 M64 31 L66 33 M44 36 L46 37" stroke-width="4"/>
+                    <path d="M12 50 Q22 44 32 52 T52 52 T72 52 T88 50" fill="none" stroke="#22a05b" stroke-width="6"/>
+                    <path d="M16 56 H84 L74 66 L62 56 H16 Z" fill="#ffd93d"/>
+                    <rect x="16" y="58" width="68" height="12" rx="6" fill="#8b5a3c"/>
+                    <path d="M18 72 H82 C82 84 72 86 50 86 C28 86 18 84 18 72 Z" fill="#ffb366"/>
+                </g>
+            </symbol>
+
+            <!-- Heart -->
+            <symbol id="doodle-heart" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M50 86 C14 58 10 32 30 22 C41 17 48 25 50 34 C52 25 59 17 70 22 C90 32 86 58 50 86 Z" fill="#86efac"/>
+                    <path d="M28 34 C25 40 27 48 32 52" fill="none" stroke="#fff" stroke-width="4"/>
+                </g>
+            </symbol>
+
+            <!-- Pink Heart -->
+            <symbol id="doodle-heart-pink" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M50 86 C14 58 10 32 30 22 C41 17 48 25 50 34 C52 25 59 17 70 22 C90 32 86 58 50 86 Z" fill="#ff8fab"/>
+                    <path d="M28 34 C25 40 27 48 32 52" fill="none" stroke="#fff" stroke-width="4"/>
+                </g>
+            </symbol>
+
+            <!-- Pill & Tablet -->
+            <symbol id="doodle-pill" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <g transform="rotate(-32 45 48)">
+                        <rect x="14" y="34" width="62" height="28" rx="14" fill="#fff"/>
+                        <path d="M45 34 H62 a14 14 0 0 1 0 28 H45 Z" fill="#ff8fab"/>
+                        <path d="M24 42 H36" stroke-width="3" opacity="0.45"/>
+                    </g>
+                    <circle cx="72" cy="72" r="14" fill="#ffd93d"/>
+                    <path d="M63 72 H81"/>
+                </g>
+            </symbol>
+
+            <!-- Hospital -->
+            <symbol id="doodle-hospital" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 86 V32 L50 24 L80 32 V86 Z" fill="#fff"/>
+                    <rect x="36" y="12" width="28" height="20" rx="4" fill="#ffd93d"/>
+                    <path d="M50 16 V28 M44 22 H56" stroke="#ff5d5d" stroke-width="4.5"/>
+                    <rect x="30" y="42" width="12" height="12" fill="#7dd3fc"/>
+                    <rect x="58" y="42" width="12" height="12" fill="#7dd3fc"/>
+                    <rect x="30" y="60" width="12" height="12" fill="#7dd3fc"/>
+                    <rect x="58" y="60" width="12" height="12" fill="#7dd3fc"/>
+                    <path d="M44 86 V68 H56 V86" fill="#ff8fab"/>
+                    <path d="M12 86 H88"/>
+                </g>
+            </symbol>
+
+            <!-- Sleep Chart -->
+            <symbol id="doodle-chart" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="14" y="16" width="72" height="70" rx="8" fill="#fff"/>
+                    <rect x="24" y="56" width="12" height="20" fill="#ff8fab"/>
+                    <rect x="44" y="42" width="12" height="34" fill="#7dd3fc"/>
+                    <rect x="64" y="28" width="12" height="48" fill="#86efac"/>
+                    <path d="M24 44 Q42 26 54 34 T76 20" fill="none" stroke="#2b2118" stroke-width="4"/>
+                </g>
+            </symbol>
+
+            <!-- Zen / Lotus -->
+            <symbol id="doodle-lotus" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M50 24 C38 42 38 64 50 76 C62 64 62 42 50 24 Z" fill="#ff8fab"/>
+                    <path d="M50 76 C30 70 20 52 26 36 C40 42 46 56 50 76 Z" fill="#ffb366"/>
+                    <path d="M50 76 C70 70 80 52 74 36 C60 42 54 56 50 76 Z" fill="#ffb366"/>
+                    <path d="M16 78 Q50 90 84 78" fill="none" stroke="#22a05b" stroke-width="5"/>
+                    <circle cx="50" cy="14" r="3" fill="#ffd93d"/>
+                </g>
+            </symbol>
+
+            <!-- Cozy House -->
+            <symbol id="doodle-house" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 48 V84 H78 V48" fill="#fff1cf"/>
+                    <path d="M12 52 L50 18 L88 52 Z" fill="#ff8fab"/>
+                    <rect x="42" y="60" width="16" height="24" fill="#7dd3fc"/>
+                    <circle cx="50" cy="40" r="6" fill="#ffd93d"/>
+                </g>
+            </symbol>
+
+            <!-- Alarm Clock -->
+            <symbol id="doodle-clock" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 26 C14 18 24 10 32 18 Z" fill="#ff8fab"/>
+                    <path d="M80 26 C86 18 76 10 68 18 Z" fill="#ff8fab"/>
+                    <circle cx="50" cy="54" r="30" fill="#fff"/>
+                    <circle cx="50" cy="54" r="23" fill="#ffd93d"/>
+                    <path d="M50 38 V54 L62 60" fill="none" stroke-width="5"/>
+                    <path d="M30 82 L22 90 M70 82 L78 90"/>
+                </g>
+            </symbol>
+
+            <!-- Mail / Envelope -->
+            <symbol id="doodle-mail" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="12" y="26" width="76" height="52" rx="6" fill="#fff"/>
+                    <path d="M14 28 L50 58 L86 28" fill="#7dd3fc"/>
+                    <circle cx="50" cy="54" r="7" fill="#ff8fab"/>
+                </g>
+            </symbol>
+
+            <!-- Phone -->
+            <symbol id="doodle-phone" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="28" y="12" width="44" height="76" rx="10" fill="#c4b5fd"/>
+                    <rect x="34" y="22" width="32" height="48" rx="4" fill="#fff"/>
+                    <circle cx="50" cy="79" r="3" fill="#2b2118"/>
+                    <path d="M78 24 L86 20 M80 36 H88" fill="none"/>
+                </g>
+            </symbol>
+
+            <!-- Map Pin -->
+            <symbol id="doodle-pin" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="50" cy="84" rx="22" ry="6" fill="#ffd93d"/>
+                    <path d="M50 82 C50 82 24 54 24 36 A26 26 0 1 1 76 36 C76 54 50 82 50 82 Z" fill="#ff8fab"/>
+                    <circle cx="50" cy="36" r="10" fill="#fff"/>
+                </g>
+            </symbol>
+
+            <!-- Sleeping Sheep -->
+            <symbol id="doodle-sheep" viewBox="0 0 120 100">
+                <g stroke="#2b2118" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M36 74 V88 M50 76 V88 M72 76 V88 M84 74 V88" stroke-width="5"/>
+                    <path d="M28 56 C16 52 18 34 32 34 C36 20 56 18 64 28 C76 20 94 28 92 42 C104 46 102 64 88 66 C82 78 62 78 54 72 C42 78 26 70 28 56 Z" fill="#fff"/>
+                    <ellipse cx="30" cy="50" rx="14" ry="12" fill="#ffe4c4"/>
+                    <path d="M18 44 C10 42 10 52 18 52" fill="#ffe4c4"/>
+                    <path d="M24 49 Q27 53 30 49 M33 49 Q36 53 39 49" fill="none" stroke-width="3"/>
+                </g>
+            </symbol>
+
+            <!-- Tea / Coffee Mug -->
+            <symbol id="doodle-mug" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M70 46 H80 A12 12 0 0 1 80 70 H70" fill="none" stroke-width="5"/>
+                    <path d="M22 38 H72 V68 C72 82 62 88 47 88 C32 88 22 82 22 68 Z" fill="#ff8fab"/>
+                    <path d="M36 28 Q32 20 38 14 M50 28 Q46 18 52 10 M62 28 Q58 20 64 14" fill="none" stroke-width="3.5"/>
+                </g>
+            </symbol>
+
+            <!-- Donut -->
+            <symbol id="doodle-donut" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="50" cy="50" r="36" fill="#ffb366"/>
+                    <path d="M20 42 A32 32 0 1 1 80 44 C78 56 70 52 66 58 C60 66 52 60 46 64 C38 68 32 58 26 58 C18 58 18 48 20 42 Z" fill="#ff8fab"/>
+                    <circle cx="50" cy="50" r="12" fill="#fff8e7"/>
+                    <path d="M34 30 L38 34 M62 28 L66 24 M70 44 L74 46 M30 48 L34 46" stroke="#ffd93d" stroke-width="4"/>
+                </g>
+            </symbol>
+
+            <!-- Rx Prescription Pad -->
+            <symbol id="doodle-rx" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="18" y="14" width="64" height="76" rx="6" fill="#fff"/>
+                    <rect x="18" y="14" width="64" height="16" rx="4" fill="#7dd3fc"/>
+                    <path d="M30 44 V64 M30 44 H40 C46 44 46 54 40 54 H30 M38 54 L48 68 M42 58 L50 50" fill="none" stroke-width="4"/>
+                    <path d="M30 76 Q42 72 54 76 T72 75" fill="none" stroke-width="3.5"/>
+                </g>
+            </symbol>
+
+            <!-- Bandage -->
+            <symbol id="doodle-bandaid" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-28 50 50)">
+                    <rect x="10" y="34" width="80" height="32" rx="16" fill="#ffb366"/>
+                    <rect x="36" y="34" width="28" height="32" fill="#fff1cf"/>
+                    <circle cx="45" cy="45" r="1.8" fill="#2b2118"/>
+                    <circle cx="55" cy="45" r="1.8" fill="#2b2118"/>
+                    <circle cx="45" cy="55" r="1.8" fill="#2b2118"/>
+                    <circle cx="55" cy="55" r="1.8" fill="#2b2118"/>
+                </g>
+            </symbol>
+
+            <!-- ECG Heartbeat -->
+            <symbol id="doodle-ecg" viewBox="0 0 140 70">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                    <path d="M6 40 H34 L44 16 L56 60 L68 8 L80 48 L88 40 H112"/>
+                    <path d="M122 48 C110 36 108 24 116 20 C120 18 122 22 122 25 C122 22 124 18 128 20 C136 24 134 36 122 48 Z" fill="#ff5d5d"/>
+                </g>
+            </symbol>
+
+            <!-- Paper Plane -->
+            <symbol id="doodle-plane" viewBox="0 0 120 90">
+                <g stroke="#2b2118" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 44 L106 14 L74 72 L52 52 Z" fill="#fff"/>
+                    <path d="M106 14 L52 52 V70 L64 58" fill="#7dd3fc"/>
+                    <path d="M6 76 Q26 84 38 66" fill="none" stroke-dasharray="6 7"/>
+                </g>
+            </symbol>
+
+            <!-- Lightbulb -->
+            <symbol id="doodle-bulb" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M34 62 C22 50 26 24 50 24 C74 24 78 50 66 62 L62 72 H38 Z" fill="#ffd93d"/>
+                    <rect x="38" y="72" width="24" height="10" rx="3" fill="#fff"/>
+                    <path d="M50 6 V14 M18 22 L24 28 M82 22 L76 28 M10 46 H18 M90 46 H82" fill="none"/>
+                </g>
+            </symbol>
+
+            <!-- Croissant -->
+            <symbol id="doodle-croissant" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 68 C10 52 24 26 50 26 C76 26 90 52 84 68 C76 74 68 62 64 56 C56 50 44 50 36 56 C32 62 24 74 16 68 Z" fill="#ffb366"/>
+                    <path d="M36 30 Q40 46 36 56 M64 30 Q60 46 64 56" fill="none"/>
+                </g>
+            </symbol>
+
+            <!-- Apple -->
+            <symbol id="doodle-apple" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M50 32 C34 26 18 38 20 58 C22 78 38 88 50 84 C62 88 78 78 80 58 C82 38 66 26 50 32 Z" fill="#ff5d5d"/>
+                    <path d="M50 32 C50 20 56 14 62 12" fill="none"/>
+                    <path d="M52 24 C62 16 74 18 72 28 C64 32 56 30 52 24 Z" fill="#86efac"/>
+                </g>
+            </symbol>
+
+            <!-- Hand-drawn Star -->
+            <symbol id="doodle-star" viewBox="0 0 100 100">
+                <path d="M50 8 L62 37 L93 40 L69 61 L77 92 L50 75 L23 92 L31 61 L7 40 L38 37 Z" fill="#ffd93d" stroke="#2b2118" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M46 24 L42 36" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+            </symbol>
+
+            <!-- Sparkle 4-point -->
+            <symbol id="doodle-sparkle" viewBox="0 0 100 100">
+                <path d="M50 6 C54 36 64 46 94 50 C64 54 54 64 50 94 C46 64 36 54 6 50 C36 46 46 36 50 6 Z" fill="#fff" stroke="#2b2118" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+            </symbol>
+
+            <!-- Social: Bird -->
+            <symbol id="doodle-bird" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 62 C28 76 62 78 74 52 C80 40 78 28 66 26 C54 24 48 34 48 42 C34 40 24 32 20 24 C16 38 22 50 30 54 C24 56 20 58 18 62 Z" fill="#7dd3fc"/>
+                    <path d="M76 34 L88 30 L78 42 Z" fill="#ffd93d"/>
+                    <circle cx="64" cy="36" r="3" fill="#2b2118"/>
+                </g>
+            </symbol>
+
+            <!-- Social: Camera -->
+            <symbol id="doodle-camera" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 34 H32 L38 24 H62 L68 34 H84 V78 H16 Z" fill="#ff8fab"/>
+                    <circle cx="50" cy="56" r="15" fill="#fff"/>
+                    <circle cx="50" cy="56" r="7" fill="#7dd3fc"/>
+                    <circle cx="73" cy="44" r="3" fill="#ffd93d"/>
+                </g>
+            </symbol>
+
+            <!-- Social: Doctor Bag / Briefcase -->
+            <symbol id="doodle-bag" viewBox="0 0 100 100">
+                <g stroke="#2b2118" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M36 32 V22 H64 V32" fill="none"/>
+                    <rect x="16" y="32" width="68" height="48" rx="8" fill="#86efac"/>
+                    <path d="M16 52 H84"/>
+                    <rect x="44" y="46" width="12" height="12" fill="#ffd93d"/>
+                </g>
+            </symbol>
+
+            <!-- Arrows -->
+            <symbol id="doodle-arrow-down" viewBox="0 0 60 60">
+                <path d="M30 8 C28 22 31 36 30 50 M14 36 L30 52 L46 35" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </symbol>
+            <symbol id="doodle-arrow-up" viewBox="0 0 60 60">
+                <path d="M30 52 C31 38 28 24 30 10 M14 25 L30 9 L46 26" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </symbol>
+
+            <!-- Birthday Cake + Balloons -->
+            <symbol id="doodle-birthday" viewBox="0 0 220 110">
+                <g stroke="#2b2118" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Left balloon -->
+                    <ellipse cx="34" cy="38" rx="18" ry="22" fill="#7dd3fc"/>
+                    <path d="M34 60 Q28 76 36 92" fill="none"/>
+                    <!-- Cake -->
+                    <rect x="68" y="64" width="84" height="32" rx="6" fill="#ffb366"/>
+                    <path d="M68 72 Q78 82 88 72 T108 72 T128 72 T152 72 V64 H68 Z" fill="#ff8fab"/>
+                    <rect x="82" y="40" width="56" height="24" rx="5" fill="#ffd93d"/>
+                    <path d="M96 40 V26 M110 40 V24 M124 40 V26" stroke-width="4"/>
+                    <path d="M96 16 C92 22 100 26 96 16 Z M110 14 C106 20 114 24 110 14 Z M124 16 C120 22 128 26 124 16 Z" fill="#ff5d5d"/>
+                    <!-- Right party hat -->
+                    <path d="M168 84 L188 30 L208 84 Z" fill="#86efac"/>
+                    <circle cx="188" cy="26" r="7" fill="#ffd93d"/>
+                </g>
+            </symbol>
+        </defs>
+    </svg>
+
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
             <div class="logo">
-                <span class="emoji">👩‍⚕️</span>
+                <span class="emoji" id="logoBadge">
+                    <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-woman-doctor"/></svg>
+                </span>
                 <span class="name">Dr. Sriii</span>
             </div>
             <button class="mobile-menu-toggle" aria-label="Toggle menu">
@@ -35,17 +416,108 @@
 
     <!-- Hero Section -->
     <section id="home" class="hero">
+        <!-- 30 pure hand-drawn SVG doodles -->
+        <div class="doodles" aria-hidden="true">
+            <div class="doodle d1"><svg viewBox="0 0 100 100"><use href="#doodle-star"/></svg></div>
+            <div class="doodle d2">
+                <svg viewBox="0 0 120 80" fill="#fff" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M28 66 C8 66 6 40 26 38 C26 18 54 12 64 30 C80 20 100 32 94 50 C110 52 108 68 92 66 Z"/>
+                    <text x="44" y="56" font-family="Permanent Marker, cursive" font-size="22" fill="#2b2118" stroke="none">Zzz</text>
+                </svg>
+            </div>
+            <div class="doodle d3"><svg viewBox="0 0 100 100"><use href="#doodle-heart-pink"/></svg></div>
+            <div class="doodle d4">
+                <svg viewBox="0 0 100 100" fill="#7dd3fc" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M62 10 C36 14 20 36 26 62 C32 86 62 94 82 78 C58 78 44 56 52 34 C55 24 58 16 62 10 Z"/>
+                    <path d="M38 48 Q42 52 46 48" fill="none" stroke-width="3.5"/>
+                </svg>
+            </div>
+            <div class="doodle d5">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 50 Q 20 20 34 50 T 62 50 T 94 50"/>
+                </svg>
+            </div>
+            <div class="doodle d6">
+                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M50 50 m0 -6 a6 6 0 1 1 -6 6 a14 14 0 1 1 14 14 a24 24 0 1 1 -24 -24 a34 34 0 1 1 34 34"/>
+                </svg>
+            </div>
+            <div class="doodle wiggle d7"><svg viewBox="0 0 100 100"><use href="#doodle-pizza"/></svg></div>
+            <div class="doodle d8"><svg viewBox="0 0 100 100"><use href="#doodle-pill"/></svg></div>
+            <div class="doodle spin d9"><svg viewBox="0 0 100 100"><use href="#doodle-sparkle"/></svg></div>
+            <div class="doodle doodle-text d10">Z<small>z</small><small>z</small></div>
+            <div class="doodle wiggle d11"><svg viewBox="0 0 100 100"><use href="#doodle-burger"/></svg></div>
+            <div class="doodle d12"><svg viewBox="0 0 100 100"><use href="#doodle-stethoscope"/></svg></div>
+            <div class="doodle d13">
+                <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 62 C28 8 80 6 104 44"/>
+                    <path d="M88 40 L105 46 L100 28"/>
+                </svg>
+            </div>
+            <div class="doodle wiggle d14">
+                <svg viewBox="0 0 100 100" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+                    <g fill="#ffb366">
+                        <circle cx="50" cy="24" r="16"/><circle cx="76" cy="42" r="16"/>
+                        <circle cx="66" cy="72" r="16"/><circle cx="34" cy="72" r="16"/>
+                        <circle cx="24" cy="42" r="16"/>
+                    </g>
+                    <circle cx="50" cy="52" r="14" fill="#ffd93d"/>
+                </svg>
+            </div>
+            <div class="doodle d15">
+                <svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+                    <path d="M12 12 V32 M2 22 H22"/>
+                    <path d="M62 30 V50 M52 40 H72"/>
+                    <circle cx="86" cy="12" r="5"/>
+                    <circle cx="36" cy="50" r="3" fill="currentColor"/>
+                </svg>
+            </div>
+            <div class="doodle d16">
+                <svg viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 30 L24 8 L42 30 L60 8 L78 30 L96 8 L114 30"/>
+                </svg>
+            </div>
+            <div class="doodle d17">
+                <svg viewBox="0 0 100 100" fill="#c4b5fd" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M50 8 L61 38 L93 40 L68 60 L77 92 L50 74 L23 92 L32 60 L7 40 L39 38 Z"/>
+                </svg>
+            </div>
+            <div class="doodle wiggle d18"><svg viewBox="0 0 120 100"><use href="#doodle-sheep"/></svg></div>
+            <div class="doodle d19">
+                <svg viewBox="0 0 100 100" fill="#86efac" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 84 C10 40 40 12 88 14 C90 62 62 90 16 84 Z"/>
+                    <path d="M16 84 C34 62 54 42 76 26" fill="none"/>
+                </svg>
+            </div>
+            <div class="doodle d20">
+                <svg viewBox="0 0 100 100" fill="#fff" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 70 C2 70 2 44 20 44 C20 26 46 22 56 38 C70 30 88 40 82 56 C98 58 96 74 80 72 Z"/>
+                </svg>
+            </div>
+            <!-- 10 more rich hand-drawn doodles in the hero -->
+            <div class="doodle wiggle d21"><svg viewBox="0 0 100 100"><use href="#doodle-mug"/></svg></div>
+            <div class="doodle d22"><svg viewBox="0 0 100 100"><use href="#doodle-donut"/></svg></div>
+            <div class="doodle d23"><svg viewBox="0 0 140 70"><use href="#doodle-ecg"/></svg></div>
+            <div class="doodle wiggle d24"><svg viewBox="0 0 100 100"><use href="#doodle-clock"/></svg></div>
+            <div class="doodle d25"><svg viewBox="0 0 100 100"><use href="#doodle-pillow"/></svg></div>
+            <div class="doodle d26"><svg viewBox="0 0 100 100"><use href="#doodle-bandaid"/></svg></div>
+            <div class="doodle d27"><svg viewBox="0 0 120 90"><use href="#doodle-plane"/></svg></div>
+            <div class="doodle d28"><svg viewBox="0 0 100 100"><use href="#doodle-rx"/></svg></div>
+            <div class="doodle spin d29"><svg viewBox="0 0 100 100"><use href="#doodle-sparkle"/></svg></div>
+            <div class="doodle wiggle d30"><svg viewBox="0 0 100 100"><use href="#doodle-croissant"/></svg></div>
+        </div>
+
         <div class="container">
             <div class="hero-content">
                 <h1 class="hero-title">
                     <span class="line1">Dr. Sriii</span>
-                    <span class="line2">Sleep Medicine & Nutritional Wellness Specialist</span>
+                    <span class="line2">Sleep Medicine &amp; Nutritional Wellness Specialist</span>
                     <span class="line3" id="rotatingSubtitle">Helping you achieve better rest and healthier eating habits</span>
                 </h1>
-                <p class="hero-subtitle">Dedicated to improving your sleep quality and relationship with food. Because when you're well-rested and well-fed, everything else falls into place. (Trust me, I'm a professional sleeper! 😴)</p>
+                <p class="hero-subtitle">Dedicated to improving your sleep quality and relationship with food. Because when you're well-rested and well-fed, everything else falls into place. (Trust me, I'm a professional sleeper!)</p>
                 <button class="scroll-indicator" onclick="scrollToSection('about')" aria-label="Scroll to next section">
                     <span>Scroll down</span>
-                    <div class="scroll-arrow">↓</div>
+                    <div class="scroll-arrow"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#doodle-arrow-down"/></svg></div>
                 </button>
             </div>
         </div>
@@ -53,29 +525,37 @@
 
     <!-- About Section -->
     <section id="about" class="about">
+        <div class="section-doodles" aria-hidden="true">
+            <div class="doodle sd-1"><svg viewBox="0 0 100 100"><use href="#doodle-bulb"/></svg></div>
+            <div class="doodle wiggle sd-2"><svg viewBox="0 0 100 100"><use href="#doodle-apple"/></svg></div>
+            <div class="doodle spin sd-3"><svg viewBox="0 0 100 100"><use href="#doodle-sparkle"/></svg></div>
+            <div class="doodle sd-4"><svg viewBox="0 0 140 70"><use href="#doodle-ecg"/></svg></div>
+            <div class="doodle wiggle sd-5"><svg viewBox="0 0 120 100"><use href="#doodle-sheep"/></svg></div>
+            <div class="doodle sd-6"><svg viewBox="0 0 100 100"><use href="#doodle-bandaid"/></svg></div>
+        </div>
         <div class="container">
             <h2 class="section-title">About Dr. Sriii</h2>
-            <span class="section-sub">Who is behind the white coat? 👩‍⚕️</span>
+            <span class="section-sub">Who is behind the white coat?</span>
             <div class="about-content">
                 <div class="about-card">
-                    <div class="card-icon">😴</div>
+                    <div class="card-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-pillow"/></svg></div>
                     <h3>Sleep Medicine Specialist</h3>
-                    <p>Expert in sleep disorders, circadian rhythms, and optimizing rest quality. Helping patients achieve restorative sleep through evidence-based approaches and personalized treatment plans. (I've mastered the art of sleep—it's basically my superpower! 💤)</p>
+                    <p>Expert in sleep disorders, circadian rhythms, and optimizing rest quality. Helping patients achieve restorative sleep through evidence-based approaches and personalized treatment plans. (I've mastered the art of sleep—it's basically my superpower!)</p>
                 </div>
                 <div class="about-card">
-                    <div class="card-icon">🍕</div>
+                    <div class="card-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-pizza"/></svg></div>
                     <h3>Nutritional Wellness</h3>
-                    <p>Passionate about the connection between food and well-being. Specializes in mindful eating, nutritional therapy, and helping patients develop healthy relationships with food. (Yes, pizza can be part of a balanced diet! I've done the research... and the taste-testing 🍕)</p>
+                    <p>Passionate about the connection between food and well-being. Specializes in mindful eating, nutritional therapy, and helping patients develop healthy relationships with food. (Yes, pizza can be part of a balanced diet! I've done the research... and the taste-testing!)</p>
                 </div>
                 <div class="about-card">
-                    <div class="card-icon">👩‍⚕️</div>
+                    <div class="card-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-doctor"/></svg></div>
                     <h3>Patient-Centered Care</h3>
-                    <p>Known for compassionate, personalized medical care. Believes in treating the whole person, not just symptoms. Patients consistently rate me as one of the most caring doctors they've worked with. (When I'm awake, of course! 😉)</p>
+                    <p>Known for compassionate, personalized medical care. Believes in treating the whole person, not just symptoms. Patients consistently rate me as one of the most caring doctors they've worked with. (When I'm awake, of course!)</p>
                 </div>
                 <div class="about-card">
-                    <div class="card-icon">💚</div>
+                    <div class="card-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-heart"/></svg></div>
                     <h3>Holistic Approach</h3>
-                    <p>Combines medical expertise with genuine care and understanding. Creates a comfortable, judgment-free environment where patients feel heard and supported. (I'm nice, I promise! Just don't wake me up before 2 PM 😊)</p>
+                    <p>Combines medical expertise with genuine care and understanding. Creates a comfortable, judgment-free environment where patients feel heard and supported. (I'm nice, I promise! Just don't wake me up before 2 PM.)</p>
                 </div>
             </div>
         </div>
@@ -83,37 +563,45 @@
 
     <!-- Services Section -->
     <section id="services" class="services">
+        <div class="section-doodles" aria-hidden="true">
+            <div class="doodle wiggle sd-1"><svg viewBox="0 0 100 100"><use href="#doodle-rx"/></svg></div>
+            <div class="doodle sd-2"><svg viewBox="0 0 100 100"><use href="#doodle-mug"/></svg></div>
+            <div class="doodle spin sd-3"><svg viewBox="0 0 100 100"><use href="#doodle-sparkle"/></svg></div>
+            <div class="doodle sd-4"><svg viewBox="0 0 100 100"><use href="#doodle-donut"/></svg></div>
+            <div class="doodle wiggle sd-5"><svg viewBox="0 0 100 100"><use href="#doodle-star"/></svg></div>
+            <div class="doodle sd-6"><svg viewBox="0 0 120 90"><use href="#doodle-plane"/></svg></div>
+        </div>
         <div class="container">
             <h2 class="section-title">My Services</h2>
             <span class="section-sub">Evidence-based care, with a pinch of humor</span>
             <div class="services-grid">
                 <div class="service-card">
-                    <div class="service-emoji">🩺</div>
+                    <div class="service-emoji"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-stethoscope"/></svg></div>
                     <h3>Sleep Consultation</h3>
-                    <p>Comprehensive evaluation of sleep patterns, sleep hygiene assessment, and personalized treatment recommendations. Available for appointments after 6:00 PM on weekdays. (I've done extensive research on sleep—mostly through personal experience! 😴)</p>
+                    <p>Comprehensive evaluation of sleep patterns, sleep hygiene assessment, and personalized treatment recommendations. Available for appointments after 6:00 PM on weekdays. (I've done extensive research on sleep—mostly through personal experience!)</p>
                 </div>
                 <div class="service-card">
-                    <div class="service-emoji">💊</div>
+                    <div class="service-emoji"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-pill"/></svg></div>
                     <h3>Treatment Planning</h3>
                     <p>Evidence-based treatment plans combining lifestyle modifications, nutritional guidance, and when appropriate, medical interventions. All prescriptions are carefully considered and personalized. (I may prescribe naps. It's evidence-based, I promise!)</p>
                 </div>
                 <div class="service-card">
-                    <div class="service-emoji">🏥</div>
+                    <div class="service-emoji"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-hospital"/></svg></div>
                     <h3>Emergency Care</h3>
-                    <p>Available for urgent sleep-related concerns and emergencies. We understand that sleep issues can't always wait, and we're here to help when you need us most. (Even if you wake me up, I'll still help—that's how nice I am! 😊)</p>
+                    <p>Available for urgent sleep-related concerns and emergencies. We understand that sleep issues can't always wait, and we're here to help when you need us most. (Even if you wake me up, I'll still help—that's how nice I am!)</p>
                 </div>
                 <div class="service-card">
-                    <div class="service-emoji">🍔</div>
+                    <div class="service-emoji"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-burger"/></svg></div>
                     <h3>Nutritional Counseling</h3>
-                    <p>Specialized approach to food and wellness. We explore the relationship between nutrition, sleep, and overall health. Because good food truly is medicine—and yes, that includes the occasional pizza! (I'm a pizza enthusiast, so I know what I'm talking about 🍕)</p>
+                    <p>Specialized approach to food and wellness. We explore the relationship between nutrition, sleep, and overall health. Because good food truly is medicine—and yes, that includes the occasional pizza! (I'm a pizza enthusiast, so I know what I'm talking about.)</p>
                 </div>
                 <div class="service-card">
-                    <div class="service-emoji">📊</div>
-                    <h3>Sleep Analysis & Tracking</h3>
-                    <p>Comprehensive sleep pattern analysis using advanced tracking methods. We help you understand your sleep cycles, identify disruptions, and create personalized improvement strategies. (I track my own sleep religiously—I'm basically a sleep data expert! 📈)</p>
+                    <div class="service-emoji"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-chart"/></svg></div>
+                    <h3>Sleep Analysis &amp; Tracking</h3>
+                    <p>Comprehensive sleep pattern analysis using advanced tracking methods. We help you understand your sleep cycles, identify disruptions, and create personalized improvement strategies. (I track my own sleep religiously—I'm basically a sleep data expert!)</p>
                 </div>
                 <div class="service-card">
-                    <div class="service-emoji">🧘</div>
+                    <div class="service-emoji"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-lotus"/></svg></div>
                     <h3>Wellness Coaching</h3>
                     <p>Holistic wellness approach combining sleep hygiene, stress management, and mindful eating practices. Learn techniques to improve your overall well-being through evidence-based lifestyle modifications. (My philosophy: rest well, eat well, be well. Simple but effective!)</p>
                 </div>
@@ -123,41 +611,49 @@
 
     <!-- Daily Schedule -->
     <section class="schedule">
+        <div class="section-doodles" aria-hidden="true">
+            <div class="doodle wiggle sd-1"><svg viewBox="0 0 100 100"><use href="#doodle-clock"/></svg></div>
+            <div class="doodle sd-2"><svg viewBox="0 0 100 100"><use href="#doodle-pillow"/></svg></div>
+            <div class="doodle sd-3"><svg viewBox="0 0 100 100"><use href="#doodle-croissant"/></svg></div>
+            <div class="doodle wiggle sd-4"><svg viewBox="0 0 100 100"><use href="#doodle-pizza"/></svg></div>
+            <div class="doodle spin sd-5"><svg viewBox="0 0 100 100"><use href="#doodle-sparkle"/></svg></div>
+            <div class="doodle sd-6"><svg viewBox="0 0 100 100"><use href="#doodle-mug"/></svg></div>
+        </div>
         <div class="container">
             <h2 class="section-title">My Daily Schedule</h2>
-            <span class="section-sub">A carefully curated routine 😴</span>
+            <span class="section-sub">A carefully curated routine</span>
             <div class="schedule-timeline">
                 <div class="timeline-item">
                     <div class="time">8:00 AM</div>
-                    <div class="activity">🏥 Heading to the hospital (Time to save lives!)</div>
+                    <div class="activity"><span class="mini-doodle"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-hospital"/></svg></span>Heading to the hospital (Time to save lives!)</div>
                 </div>
                 <div class="timeline-item">
                     <div class="time">8:00 AM - 4:00 PM</div>
-                    <div class="activity">👩‍⚕️ At the hospital - Taking care of patients</div>
+                    <div class="activity"><span class="mini-doodle"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-doctor"/></svg></span>At the hospital - Taking care of patients</div>
                 </div>
                 <div class="timeline-item">
                     <div class="time">4:00 PM</div>
-                    <div class="activity">🏠 Coming back home (Finally! Time to recharge 😴)</div>
+                    <div class="activity"><span class="mini-doodle"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-house"/></svg></span>Coming back home (Finally! Time to recharge)</div>
                 </div>
                 <div class="timeline-item">
                     <div class="time">4:00 PM - 6:00 PM</div>
-                    <div class="activity">😴💤 Sleeping (Essential recovery time! Do not disturb unless it's urgent 🚨)</div>
+                    <div class="activity"><span class="mini-doodle"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-pillow"/></svg></span>Sleeping (Essential recovery time! Do not disturb unless it's urgent)</div>
                 </div>
                 <div class="timeline-item">
                     <div class="time">5:30 PM</div>
-                    <div class="activity">🍕 Snacks time! (Important fuel after a long day at the hospital 😋)</div>
+                    <div class="activity"><span class="mini-doodle"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-pizza"/></svg></span>Snacks time! (Important fuel after a long day at the hospital)</div>
                 </div>
                 <div class="timeline-item">
                     <div class="time">6:00 PM onwards</div>
-                    <div class="activity">📧 Available for consultations, emails, and follow-ups</div>
+                    <div class="activity"><span class="mini-doodle"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-mail"/></svg></span>Available for consultations, emails, and follow-ups</div>
                 </div>
                 <div class="timeline-item">
                     <div class="time">8:00 PM</div>
-                    <div class="activity">🍔 Dinner time! (You can still reach me, but I might be eating 😊)</div>
+                    <div class="activity"><span class="mini-doodle"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-burger"/></svg></span>Dinner time! (You can still reach me, but I might be eating)</div>
                 </div>
                 <div class="timeline-item">
                     <div class="time">Best Time to Reach</div>
-                    <div class="activity">⏰ After 6:00 PM for immediate responses (I'm much more alert then! 😊)</div>
+                    <div class="activity"><span class="mini-doodle"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-clock"/></svg></span>After 6:00 PM for immediate responses (I'm much more alert then!)</div>
                 </div>
             </div>
         </div>
@@ -165,9 +661,17 @@
 
     <!-- Testimonials -->
     <section id="testimonials" class="testimonials">
+        <div class="section-doodles" aria-hidden="true">
+            <div class="doodle wiggle sd-1"><svg viewBox="0 0 100 100"><use href="#doodle-heart-pink"/></svg></div>
+            <div class="doodle sd-2"><svg viewBox="0 0 100 100"><use href="#doodle-star"/></svg></div>
+            <div class="doodle spin sd-3"><svg viewBox="0 0 100 100"><use href="#doodle-sparkle"/></svg></div>
+            <div class="doodle sd-4"><svg viewBox="0 0 120 100"><use href="#doodle-sheep"/></svg></div>
+            <div class="doodle wiggle sd-5"><svg viewBox="0 0 100 100"><use href="#doodle-pizza"/></svg></div>
+            <div class="doodle sd-6"><svg viewBox="0 0 100 100"><use href="#doodle-heart"/></svg></div>
+        </div>
         <div class="container">
             <h2 class="section-title">What Patients Say</h2>
-            <span class="section-sub">Real stories from real sleepers 💤</span>
+            <span class="section-sub">Real stories from real sleepers</span>
             <div class="testimonials-grid" id="testimonialsContainer">
                 <!-- Testimonials will be dynamically inserted here -->
             </div>
@@ -176,25 +680,33 @@
 
     <!-- Contact Section -->
     <section id="contact" class="contact">
+        <div class="section-doodles" aria-hidden="true">
+            <div class="doodle sd-1"><svg viewBox="0 0 120 90"><use href="#doodle-plane"/></svg></div>
+            <div class="doodle wiggle sd-2"><svg viewBox="0 0 100 100"><use href="#doodle-mail"/></svg></div>
+            <div class="doodle spin sd-3"><svg viewBox="0 0 100 100"><use href="#doodle-sparkle"/></svg></div>
+            <div class="doodle sd-4"><svg viewBox="0 0 100 100"><use href="#doodle-phone"/></svg></div>
+            <div class="doodle wiggle sd-5"><svg viewBox="0 0 100 100"><use href="#doodle-clock"/></svg></div>
+            <div class="doodle sd-6"><svg viewBox="0 0 100 100"><use href="#doodle-mug"/></svg></div>
+        </div>
         <div class="container">
             <h2 class="section-title">Contact Me</h2>
-            <span class="section-sub">After 6 PM please — she sleeps 4–6 PM 😴</span>
+            <span class="section-sub">After 6 PM please — she sleeps 4–6 PM</span>
             <div class="contact-content">
                 <div class="contact-info">
                     <div class="info-item">
-                        <span class="info-icon">📧</span>
+                        <span class="info-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-mail"/></svg></span>
                         <span>Email: drsriii@sleepfoodmed.com</span>
                     </div>
                     <div class="info-item">
-                        <span class="info-icon">📱</span>
+                        <span class="info-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-phone"/></svg></span>
                         <span>Phone: (+91) 234123412 (Available during office hours)</span>
                     </div>
                     <div class="info-item">
-                        <span class="info-icon">⏰</span>
-                        <span>Best Time to Call: Monday-Friday, after 6:00 PM (I'm at the hospital 8AM-4PM, then sleeping 4PM-6PM 😴)</span>
+                        <span class="info-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-clock"/></svg></span>
+                        <span>Best Time to Call: Monday-Friday, after 6:00 PM (I'm at the hospital 8AM-4PM, then sleeping 4PM-6PM)</span>
                     </div>
                     <div class="info-item">
-                        <span class="info-icon">📍</span>
+                        <span class="info-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-pin"/></svg></span>
                         <span>Location: Virtual consultations available worldwide</span>
                     </div>
                 </div>
@@ -214,29 +726,114 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <p>© <span id="footerYear"></span> Dr. Sriii - Professional Sleep & Food Specialist</p>
+                <p>Copyright <span id="footerYear"></span> Dr. Sriii - Professional Sleep &amp; Food Specialist</p>
                 <p class="footer-note">Status: <span id="currentStatus">Available during office hours</span></p>
                 <div class="social-links">
                     <span>Follow me:</span>
-                    <a href="#" class="social-link" aria-label="Twitter">🐦</a>
-                    <a href="#" class="social-link" aria-label="Instagram">📷</a>
-                    <a href="#" class="social-link" aria-label="LinkedIn">💼</a>
+                    <a href="#" class="social-link" aria-label="Twitter"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-bird"/></svg></a>
+                    <a href="#" class="social-link" aria-label="Instagram"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-camera"/></svg></a>
+                    <a href="#" class="social-link" aria-label="LinkedIn"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-bag"/></svg></a>
                 </div>
             </div>
         </div>
     </footer>
-    
+
     <!-- Back to top button -->
-    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><use href="#doodle-arrow-up"/></svg>
+    </button>
 
     <!-- Birthday Celebration Overlay -->
     <div id="birthdayOverlay" class="birthday-overlay">
+        <div class="bday-balloons" id="bdayBalloons" aria-hidden="true"></div>
+        <div class="bday-score" id="bdayScore" aria-live="polite">Balloons popped: 0</div>
+        <button class="bday-sound" id="bdaySound" type="button" aria-pressed="true" aria-label="Toggle sound">Sound: on</button>
+
         <div class="birthday-content">
-            <div class="birthday-emoji">🎉🎂🎈</div>
-            <h1 class="birthday-title" id="birthdayTitle">Happy Birthday Dr. Sriii! 🎊</h1>
-            <p class="birthday-message">Wishing you a day filled with rest, delicious food, and lots of love! 🍕😴💚</p>
-            <p class="birthday-submessage" id="birthdaySubmessage">May your special day be as amazing as you are!</p>
-            <button class="birthday-close-btn" onclick="closeBirthdayOverlay()">Continue to Site</button>
+            <h1 class="birthday-title" id="birthdayTitle">Happy Birthday Dr. Sriii!</h1>
+
+            <!-- Stage 1: make a wish and blow out the candles -->
+            <div class="bday-stage" id="bdayWish">
+                <svg class="bday-cake" id="bdayCake" viewBox="0 0 240 215" role="group" aria-label="Birthday cake with three candles">
+                    <!-- plate -->
+                    <ellipse cx="120" cy="198" rx="108" ry="13" fill="#fff" stroke="#2b2118" stroke-width="5"/>
+                    <!-- bottom tier -->
+                    <path d="M26 128 Q24 124 30 123 L210 123 Q216 124 214 130 L212 188 Q210 194 204 194 L36 194 Q30 194 28 188 Z" fill="#ffb366" stroke="#2b2118" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M28 150 q12 14 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" fill="none" stroke="#2b2118" stroke-width="4" stroke-linecap="round"/>
+                    <!-- top tier -->
+                    <path d="M56 84 Q54 78 60 78 L180 78 Q186 78 184 84 L182 124 L58 124 Z" fill="#ffd93d" stroke="#2b2118" stroke-width="5" stroke-linejoin="round"/>
+                    <!-- pink icing drips -->
+                    <path d="M54 82 Q60 70 76 76 Q90 68 104 76 Q120 66 136 76 Q152 68 166 76 Q180 70 186 82 L186 96 Q180 108 172 96 Q166 90 160 100 Q152 112 144 100 Q136 90 128 98 Q120 108 112 98 Q104 90 96 100 Q88 112 80 100 Q72 90 66 98 Q58 108 54 96 Z" fill="#ff8fab" stroke="#2b2118" stroke-width="5" stroke-linejoin="round"/>
+                    <!-- sprinkles -->
+                    <g stroke="#2b2118" stroke-width="4" stroke-linecap="round" fill="none">
+                        <path d="M70 164 l6 -4"/><path d="M110 172 l6 4"/><path d="M150 162 l6 -4"/><path d="M186 172 l6 -3"/><path d="M46 176 l6 3"/>
+                    </g>
+                    <circle cx="96" cy="138" r="4" fill="#c4b5fd" stroke="#2b2118" stroke-width="3"/>
+                    <circle cx="146" cy="140" r="4" fill="#86efac" stroke="#2b2118" stroke-width="3"/>
+                    <circle cx="124" cy="112" r="4" fill="#7dd3fc" stroke="#2b2118" stroke-width="3"/>
+
+                    <!-- candles (click / tap / Enter to blow out) -->
+                    <g class="candle" transform="translate(86 0)" role="button" tabindex="0" aria-label="Blow out candle 1">
+                        <rect class="hit" x="-18" y="6" width="36" height="76" fill="transparent"/>
+                        <circle class="smoke s1" cx="0" cy="40" r="6"/><circle class="smoke s2" cx="5" cy="40" r="5"/><circle class="smoke s3" cx="-5" cy="40" r="4"/>
+                        <g class="flame"><path d="M0 14 C11 26 10 40 0 44 C-10 40 -11 26 0 14 Z" fill="#ff8a3d" stroke="#2b2118" stroke-width="3.5" stroke-linejoin="round"/><path d="M0 28 C5 33 4 40 0 42 C-4 40 -5 33 0 28 Z" fill="#ffd93d"/></g>
+                        <rect x="-6" y="46" width="12" height="34" rx="3" fill="#7dd3fc" stroke="#2b2118" stroke-width="4"/>
+                        <path d="M-6 56 l12 -6 M-6 68 l12 -6" stroke="#2b2118" stroke-width="3" fill="none"/>
+                    </g>
+                    <g class="candle" transform="translate(120 0)" role="button" tabindex="0" aria-label="Blow out candle 2">
+                        <rect class="hit" x="-18" y="2" width="36" height="80" fill="transparent"/>
+                        <circle class="smoke s1" cx="0" cy="34" r="6"/><circle class="smoke s2" cx="5" cy="34" r="5"/><circle class="smoke s3" cx="-5" cy="34" r="4"/>
+                        <g class="flame"><path d="M0 8 C11 20 10 34 0 38 C-10 34 -11 20 0 8 Z" fill="#ff8a3d" stroke="#2b2118" stroke-width="3.5" stroke-linejoin="round"/><path d="M0 22 C5 27 4 34 0 36 C-4 34 -5 27 0 22 Z" fill="#ffd93d"/></g>
+                        <rect x="-6" y="40" width="12" height="40" rx="3" fill="#86efac" stroke="#2b2118" stroke-width="4"/>
+                        <path d="M-6 52 l12 -6 M-6 66 l12 -6" stroke="#2b2118" stroke-width="3" fill="none"/>
+                    </g>
+                    <g class="candle" transform="translate(154 0)" role="button" tabindex="0" aria-label="Blow out candle 3">
+                        <rect class="hit" x="-18" y="6" width="36" height="76" fill="transparent"/>
+                        <circle class="smoke s1" cx="0" cy="40" r="6"/><circle class="smoke s2" cx="5" cy="40" r="5"/><circle class="smoke s3" cx="-5" cy="40" r="4"/>
+                        <g class="flame"><path d="M0 14 C11 26 10 40 0 44 C-10 40 -11 26 0 14 Z" fill="#ff8a3d" stroke="#2b2118" stroke-width="3.5" stroke-linejoin="round"/><path d="M0 28 C5 33 4 40 0 42 C-4 40 -5 33 0 28 Z" fill="#ffd93d"/></g>
+                        <rect x="-6" y="46" width="12" height="34" rx="3" fill="#c4b5fd" stroke="#2b2118" stroke-width="4"/>
+                        <path d="M-6 56 l12 -6 M-6 68 l12 -6" stroke="#2b2118" stroke-width="3" fill="none"/>
+                    </g>
+                </svg>
+                <p class="bday-hint" id="bdayHint">Make a wish, then tap the candles to blow them out!</p>
+                <div class="bday-actions">
+                    <button class="bday-blow-btn" id="bdayBlowBtn" type="button">Blow them all out</button>
+                    <button class="bday-skip-btn" type="button" onclick="closeBirthdayOverlay()">skip</button>
+                </div>
+            </div>
+
+            <!-- Stage 2: celebration, gift and prize -->
+            <div class="bday-stage bday-party" id="bdayParty" hidden>
+                <div class="birthday-emoji">
+                    <svg viewBox="0 0 220 110" aria-hidden="true"><use href="#doodle-birthday"/></svg>
+                </div>
+                <p class="birthday-message">Wishing you a day filled with rest, delicious food, and lots of love!</p>
+                <p class="birthday-submessage" id="birthdaySubmessage">May your special day be as amazing as you are!</p>
+
+                <button class="bday-gift" id="bdayGift" type="button" aria-label="Open your birthday gift">
+                    <svg viewBox="0 0 120 120" aria-hidden="true">
+                        <g class="gift-lid">
+                            <path d="M52 40 C36 16 14 24 22 36 C28 44 44 42 52 40 Z" fill="#ff8fab" stroke="#2b2118" stroke-width="4" stroke-linejoin="round"/>
+                            <path d="M68 40 C84 16 106 24 98 36 C92 44 76 42 68 40 Z" fill="#ff8fab" stroke="#2b2118" stroke-width="4" stroke-linejoin="round"/>
+                            <rect x="12" y="40" width="96" height="22" rx="4" fill="#c4b5fd" stroke="#2b2118" stroke-width="5"/>
+                            <rect x="52" y="40" width="16" height="22" fill="#ff8fab" stroke="#2b2118" stroke-width="4"/>
+                            <circle cx="60" cy="38" r="7" fill="#ff8fab" stroke="#2b2118" stroke-width="4"/>
+                        </g>
+                        <rect x="20" y="62" width="80" height="50" rx="4" fill="#7dd3fc" stroke="#2b2118" stroke-width="5"/>
+                        <rect x="52" y="62" width="16" height="50" fill="#ff8fab" stroke="#2b2118" stroke-width="4"/>
+                        <g class="gift-spark" fill="#ffd93d" stroke="#2b2118" stroke-width="3" stroke-linejoin="round">
+                            <path d="M60 10 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 Z"/>
+                        </g>
+                    </svg>
+                </button>
+                <p class="bday-gift-hint" id="bdayGiftHint">Tap the gift to open it</p>
+                <div class="bday-prize" id="bdayPrize" hidden>
+                    <span class="bday-prize-label">Your birthday gift</span>
+                    <span class="bday-prize-text" id="bdayPrizeText"></span>
+                </div>
+
+                <button class="birthday-close-btn" onclick="closeBirthdayOverlay()">Continue to Site</button>
+            </div>
         </div>
         <div class="birthday-confetti"></div>
     </div>

@@ -6,7 +6,7 @@ const subtitleMessages = [
     'Expert guidance for better sleep and nutrition',
     'Your partner in wellness and restorative sleep',
     'Combining medical expertise with compassionate care',
-    'Rest well, eat well, live well—your path starts here',
+    'Rest well, eat well, live well - your path starts here',
     'Sleep and nutrition tailored for your unique needs',
     'Caring for you with science, empathy, and a pinch of humor',
     'From naps to nourishment: Sleep and food harmony made easy'
@@ -15,11 +15,11 @@ const subtitleMessages = [
 // Testimonials array
 const testimonials = [
     {
-        text: "Dr. Sriii transformed my sleep quality! I called her once during her nap time (sorry!) and she still helped me. She's the nicest doctor ever, even when you accidentally wake her up. Her sleep advice actually works—I'm sleeping like a baby now!",
+        text: "Dr. Sriii transformed my sleep quality! I called her once during her nap time (sorry!) and she still helped me. She's the nicest doctor ever, even when you accidentally wake her up. Her sleep advice actually works - I'm sleeping like a baby now!",
         author: "Priya S., Patient since 2023"
     },
     {
-        text: "Best doctor I've ever met! Dr. Sriii helped me understand that pizza can be part of a healthy diet (she's an expert on this topic 😄). She's so relatable and actually gets it. Plus, she gave me the best pizza place recommendations in town!",
+        text: "Best doctor I've ever met! Dr. Sriii helped me understand that pizza can be part of a healthy diet (she's an expert on this topic!). She's so relatable and actually gets it. Plus, she gave me the best pizza place recommendations in town!",
         author: "Arjun R., Patient since 2022"
     },
     {
@@ -31,7 +31,7 @@ const testimonials = [
         author: "Rahul K., Patient since 2024"
     },
     {
-        text: "Dr. Sriii is the real deal! She helped me fix my sleep schedule and my relationship with food. She's so nice and understanding—even when I called during her 4-6 PM sleep time (my bad!). She still helped me because that's just how nice she is!",
+        text: "Dr. Sriii is the real deal! She helped me fix my sleep schedule and my relationship with food. She's so nice and understanding - even when I called during her 4-6 PM sleep time (my bad!). She still helped me because that's just how nice she is!",
         author: "Asha T., Patient since 2023"
     },
     {
@@ -58,14 +58,14 @@ const testimonials = [
 
 // Status messages that rotate
 const statusMessages = [
-    '😴 Probably Sleeping',
-    '🍕 Eating Pizza',
-    '😴💤 Still Sleeping',
-    '🍔 Having a Snack',
-    '👩‍⚕️ Working (briefly)',
-    '😴 Taking a Nap',
-    '🍕 Thinking About Food',
-    '😴 Sleeping Like a Pro'
+    'Probably Sleeping (Zzz)',
+    'Eating Pizza',
+    'Still Sleeping (Zzz)',
+    'Having a Snack',
+    'Working (briefly)',
+    'Taking a Nap',
+    'Thinking About Food',
+    'Sleeping Like a Pro'
 ];
 
 // Status for contact form submission
@@ -74,7 +74,7 @@ let submissionCount = 0;
 // Update status messages periodically
 function updateStatuses() {
     const statuses = document.querySelectorAll('.availability span[id^="status"]');
-    statuses.forEach((status, index) => {
+    statuses.forEach((status) => {
         const randomMessage = statusMessages[Math.floor(Math.random() * statusMessages.length)];
         status.textContent = randomMessage;
     });
@@ -87,26 +87,19 @@ function updateFooterStatus() {
         const hour = new Date().getHours();
         const day = new Date().getDay(); // 0 = Sunday, 6 = Saturday
         let status = '';
-        
-        // Weekends
+
         if (day === 0 || day === 6) {
             status = 'Weekend - Emergency line available';
-        }
-        // Weekdays - at hospital
-        else if (hour >= 8 && hour < 16) {
+        } else if (hour >= 8 && hour < 16) {
             status = 'At the hospital - Available after 6:00 PM';
-        }
-        // Weekdays - sleeping (4PM-6PM)
-        else if (hour >= 16 && hour < 18) {
-            status = 'Sleeping (4PM-6PM) - Please don\'t disturb! 😴';
-        }
-        // Weekdays - available after 6PM
-        else if (hour >= 18 && hour < 22) {
+        } else if (hour >= 16 && hour < 18) {
+            status = 'Sleeping (4PM-6PM) - Please do not disturb! Zzz';
+        } else if (hour >= 18 && hour < 22) {
             status = 'Available for consultations - Best time to reach!';
         } else {
             status = 'Outside office hours - Available weekdays after 6:00 PM';
         }
-        
+
         footerStatus.textContent = status;
     }
 }
@@ -126,63 +119,64 @@ function scrollToSection(sectionId) {
 function handleSubmit(event) {
     event.preventDefault();
     submissionCount++;
-    
+
     const form = event.target;
     const messages = [
-        "Thanks! I'll read this when I wake up... 😴",
+        "Thanks! I'll read this when I wake up... Zzz",
         "Message received! (Reading it after my nap)",
-        "Got it! Checked my inbox... between naps 😴",
-        "Thank you! I'll respond... eventually 😉",
+        "Got it! Checked my inbox... between naps",
+        "Thank you! I'll respond... eventually!",
         "Message sent! (I'll get back to you after food and sleep)"
     ];
-    
+
     const randomMessage = messages[Math.floor(Math.random() * messages.length)];
-    
+
     // Add confetti effect
     addConfettiEffect();
-    
+
     // Show a funny confirmation with better UX
     const button = form.querySelector('.submit-btn');
     const originalText = button.textContent;
     button.textContent = 'Sending...';
     button.disabled = true;
-    
+
     setTimeout(() => {
-        // Create a nice notification instead of alert
         const notification = document.createElement('div');
         notification.style.cssText = `
             position: fixed;
             top: 20px;
             right: 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 20px 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            background: #ffd93d;
+            color: #2b2118;
+            padding: 18px 26px;
+            border: 3px solid #2b2118;
+            border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+            box-shadow: 6px 6px 0 #2b2118;
             z-index: 10000;
             animation: slideIn 0.3s ease;
-            max-width: 300px;
-            font-weight: 500;
+            max-width: 320px;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.15rem;
+            transform: rotate(-1.5deg);
         `;
         notification.textContent = randomMessage;
         document.body.appendChild(notification);
-        
+
         setTimeout(() => {
             notification.style.animation = 'slideOut 0.3s ease';
             setTimeout(() => notification.remove(), 300);
         }, 3000);
-        
-        button.textContent = 'Sent! 😴';
-        button.style.background = 'linear-gradient(135deg, #4ade80 0%, #22c55e 100%)';
-        
+
+        button.textContent = 'Sent! (Zzz)';
+        button.style.background = '#86efac';
+
         setTimeout(() => {
             button.textContent = originalText;
             button.style.background = '';
             button.disabled = false;
         }, 2000);
     }, 500);
-    
-    // Reset form
+
     form.reset();
 }
 
@@ -222,17 +216,14 @@ function initScrollAnimations() {
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
+                entry.target.classList.add('in');
+                observer.unobserve(entry.target);
             }
         });
     }, observerOptions);
 
-    // Observe all cards and sections
     document.querySelectorAll('.about-card, .service-card, .testimonial-card, .timeline-item').forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        el.classList.add('reveal');
         observer.observe(el);
     });
 }
@@ -242,17 +233,16 @@ function addServiceCardEffects() {
     const serviceCards = document.querySelectorAll('.service-card');
     serviceCards.forEach(card => {
         card.addEventListener('mouseenter', function() {
-            const emoji = this.querySelector('.service-emoji');
-            if (emoji) {
-                emoji.style.transform = 'scale(1.2) rotate(5deg)';
-                emoji.style.transition = 'transform 0.3s ease';
+            const icon = this.querySelector('.service-emoji');
+            if (icon) {
+                icon.style.transform = 'scale(1.15) rotate(10deg)';
             }
         });
-        
+
         card.addEventListener('mouseleave', function() {
-            const emoji = this.querySelector('.service-emoji');
-            if (emoji) {
-                emoji.style.transform = 'scale(1) rotate(0deg)';
+            const icon = this.querySelector('.service-emoji');
+            if (icon) {
+                icon.style.transform = '';
             }
         });
     });
@@ -275,49 +265,46 @@ function initNavigation() {
 function makeSleepingDocInteractive() {
     const sleepingDoc = document.getElementById('sleepingDoc');
     const speechBubble = document.getElementById('speechBubble');
-    
+
     if (sleepingDoc) {
         sleepingDoc.addEventListener('click', function() {
             const messages = [
-                'Zzzz... 💤',
-                'Leave me alone... 😴',
-                'I\'m sleeping here! 😴💤',
+                'Zzzz...',
+                'Leave me alone... Zzz',
+                'I am sleeping here!',
                 'Come back later... zzz',
-                'Too early... 😴',
-                'Five more minutes... 😴',
-                'Not now... sleeping... 😴💤',
-                'Wake me up at snack time! 🍕'
+                'Too early...',
+                'Five more minutes...',
+                'Not now... sleeping...',
+                'Wake me up at snack time!'
             ];
             const randomMessage = messages[Math.floor(Math.random() * messages.length)];
-            
-            // Show speech bubble instead of alert
+
             if (speechBubble) {
                 speechBubble.textContent = randomMessage;
                 speechBubble.classList.add('show');
-                
+
                 setTimeout(() => {
                     speechBubble.classList.remove('show');
                 }, 2000);
             } else {
                 alert(randomMessage);
             }
-            
-            // Add a shake animation
+
             this.style.animation = 'shake 0.5s';
             setTimeout(() => {
                 this.style.animation = 'snore 2s infinite';
             }, 500);
         });
-        
-        // Show random messages on hover
+
         sleepingDoc.addEventListener('mouseenter', function() {
             if (speechBubble && !speechBubble.classList.contains('show')) {
-                const hoverMessages = ['😴', '💤', 'Zzz...', 'Sleeping...'];
+                const hoverMessages = ['Zzz...', 'Sleeping...', 'Shhh...', 'Nap time...'];
                 speechBubble.textContent = hoverMessages[Math.floor(Math.random() * hoverMessages.length)];
                 speechBubble.classList.add('show');
             }
         });
-        
+
         sleepingDoc.addEventListener('mouseleave', function() {
             if (speechBubble) {
                 speechBubble.classList.remove('show');
@@ -341,19 +328,18 @@ document.head.appendChild(style);
 function rotateSubtitle() {
     const subtitleElement = document.getElementById('rotatingSubtitle');
     if (!subtitleElement) return;
-    
+
     let currentIndex = 0;
     let typingInterval = null;
-    
+
     function typeText(text, callback) {
-        // Clear any existing typing
         if (typingInterval) {
             clearInterval(typingInterval);
         }
-        
+
         subtitleElement.textContent = '';
         let index = 0;
-        
+
         typingInterval = setInterval(() => {
             if (index < text.length) {
                 subtitleElement.textContent += text[index];
@@ -363,56 +349,59 @@ function rotateSubtitle() {
                 typingInterval = null;
                 if (callback) callback();
             }
-        }, 50); // Typing speed - 50ms per character
+        }, 50);
     }
-    
+
     function changeSubtitle() {
-        // Fade out and clear
         subtitleElement.style.opacity = '0';
-        
+
         setTimeout(() => {
-            // Clear any ongoing typing
             if (typingInterval) {
                 clearInterval(typingInterval);
                 typingInterval = null;
             }
-            
-            // Move to next message
+
             currentIndex = (currentIndex + 1) % subtitleMessages.length;
             const nextMessage = subtitleMessages[currentIndex];
-            
-            // Fade in and start typing
+
             subtitleElement.style.opacity = '1';
             typeText(nextMessage);
         }, 300);
     }
-    
-    // Initial setup - type first message
+
     subtitleElement.style.transition = 'opacity 0.3s ease';
     typeText(subtitleMessages[0], () => {
-        // After first message is typed, start rotating
         setTimeout(() => {
             changeSubtitle();
-            // Continue rotating every 5 seconds (allowing time for typing)
             setInterval(changeSubtitle, 5000);
-        }, 2000); // Wait 2 seconds after typing completes
+        }, 2000);
     });
+}
+
+// Build hand-drawn shining 5-star markup (pure SVG doodles)
+function buildStarsMarkup() {
+    const singleStar = `
+        <span class="star-item">
+            <svg class="star-main" viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-star"/></svg>
+            <svg class="star-spark s1" viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-sparkle"/></svg>
+            <svg class="star-spark s2" viewBox="0 0 100 100" aria-hidden="true"><use href="#doodle-sparkle"/></svg>
+        </span>
+    `;
+    return singleStar.repeat(5);
 }
 
 // Display random testimonials
 function displayTestimonials() {
     const container = document.getElementById('testimonialsContainer');
     if (!container) return;
-    
-    // Shuffle testimonials array
+
     const shuffled = [...testimonials].sort(() => Math.random() - 0.5);
-    
-    // Display 3 random testimonials
     const selectedTestimonials = shuffled.slice(0, 3);
-    
+    const starsHtml = buildStarsMarkup();
+
     container.innerHTML = selectedTestimonials.map(testimonial => `
         <div class="testimonial-card">
-            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <div class="stars" aria-label="5 out of 5 stars">${starsHtml}</div>
             <p>"${testimonial.text}"</p>
             <span class="author">- ${testimonial.author}</span>
         </div>
@@ -421,9 +410,9 @@ function displayTestimonials() {
 
 // Add confetti effect on form submission
 function addConfettiEffect() {
-    const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe'];
+    const colors = ['#ffd93d', '#ff8fab', '#7dd3fc', '#86efac', '#c4b5fd', '#ffb366'];
     const confettiCount = 50;
-    
+
     for (let i = 0; i < confettiCount; i++) {
         const confetti = document.createElement('div');
         confetti.style.position = 'fixed';
@@ -433,85 +422,77 @@ function addConfettiEffect() {
         confetti.style.left = Math.random() * 100 + '%';
         confetti.style.top = '-10px';
         confetti.style.borderRadius = '50%';
+        confetti.style.border = '2px solid #2b2118';
         confetti.style.pointerEvents = 'none';
         confetti.style.zIndex = '9999';
         confetti.style.transition = 'all 2s ease-out';
-        
+
         document.body.appendChild(confetti);
-        
+
         setTimeout(() => {
             confetti.style.top = '100vh';
             confetti.style.transform = `translateX(${(Math.random() - 0.5) * 200}px) rotate(${Math.random() * 360}deg)`;
             confetti.style.opacity = '0';
         }, 10);
-        
+
         setTimeout(() => {
             confetti.remove();
         }, 2100);
     }
 }
 
-// Set favicon based on date
+// Set hand-drawn SVG favicon based on date
 function setFavicon() {
     const today = new Date();
     const month = today.getMonth() + 1;
     const day = today.getDate();
     const favicon = document.getElementById('favicon');
-    
+
     if (!favicon) return;
-    
-    if (month === 12 && day === 24) {
-        // Birthday favicon
-        favicon.href = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>";
+
+    if (month === 12 && (day === 23 || day === 24)) {
+        favicon.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23ff8fab' stroke='%232b2118' stroke-width='6'/%3E%3Crect x='24' y='52' width='52' height='26' rx='5' fill='%23ffd93d' stroke='%232b2118' stroke-width='5'/%3E%3Cpath d='M50 52 V32' stroke='%232b2118' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='24' r='6' fill='%23ff5d5d' stroke='%232b2118' stroke-width='4'/%3E%3C/svg%3E";
     } else {
-        // Normal favicon
-        favicon.href = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👩‍⚕️</text></svg>";
+        favicon.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23ffd93d' stroke='%232b2118' stroke-width='6'/%3E%3Cpath d='M30 28 V48 C30 62 54 62 54 48 V28 M42 60 V72 C42 82 68 82 68 66 V56' fill='none' stroke='%232b2118' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='50' r='8' fill='%23ff8fab' stroke='%232b2118' stroke-width='5'/%3E%3C/svg%3E";
     }
 }
 
-// Check if it's birthday (December 23th)
+// Check if it's birthday (December 23rd)
 function checkBirthday() {
     const today = new Date();
-    const month = today.getMonth() + 1; // 0-11, so +1 for 1-12
+    const month = today.getMonth() + 1;
     const day = today.getDate();
-    
+
     if (month === 12 && day === 23) {
         const age = calculateAge();
         showBirthdayOverlay(age);
     }
 }
 
-// Calculate age dynamically (assuming birth year 1999 for December 24, 2000)
+// Calculate age dynamically
 function calculateAge() {
     const today = new Date();
-    const birthYear = 2000; // Birth year
+    const birthYear = 2000;
     const currentYear = today.getFullYear();
     let age = currentYear - birthYear;
-    
-    // If birthday hasn't occurred yet this year, subtract 1
+
     const month = today.getMonth() + 1;
     const day = today.getDate();
     if (month < 12 || (month === 12 && day < 23)) {
         age = age - 1;
     }
-    
+
     return age;
 }
 
-// Get ordinal suffix for age (1st, 2nd, 3rd, 4th, etc.)
+// Get ordinal suffix for age
 function getOrdinalSuffix(num) {
     const j = num % 10;
     const k = num % 100;
-    
-    if (j === 1 && k !== 11) {
-        return num + "st";
-    }
-    if (j === 2 && k !== 12) {
-        return num + "nd";
-    }
-    if (j === 3 && k !== 13) {
-        return num + "rd";
-    }
+
+    if (j === 1 && k !== 11) return num + "st";
+    if (j === 2 && k !== 12) return num + "nd";
+    if (j === 3 && k !== 13) return num + "rd";
     return num + "th";
 }
 
@@ -520,29 +501,28 @@ function showBirthdayOverlay(age) {
     const overlay = document.getElementById('birthdayOverlay');
     const title = document.getElementById('birthdayTitle');
     const submessage = document.getElementById('birthdaySubmessage');
-    
+
     if (overlay) {
-        // Update title with dynamic age
         if (title) {
             const ordinalAge = getOrdinalSuffix(age);
-            title.textContent = `Happy ${ordinalAge} Birthday Dr. Sriii! 🎊`;
+            title.textContent = `Happy ${ordinalAge} Birthday Dr. Sriii!`;
         }
-        
-        // Update submessage based on age
+
         if (submessage) {
             if (age === 25) {
-                submessage.textContent = "A quarter century of amazingness! May your special day be as wonderful as you are! ✨";
+                submessage.textContent = "A quarter century of amazingness! May your special day be as wonderful as you are!";
             } else if (age === 30) {
-                submessage.textContent = "Three decades of excellence! Here's to many more amazing years ahead! 🌟";
+                submessage.textContent = "Three decades of excellence! Here's to many more amazing years ahead!";
             } else if (age < 25) {
-                submessage.textContent = `You're ${age} and absolutely amazing! May your special day be filled with joy! ✨`;
+                submessage.textContent = `You're ${age} and absolutely amazing! May your special day be filled with joy!`;
             } else {
-                submessage.textContent = `${age} years of being incredible! May your special day be as wonderful as you are! ✨`;
+                submessage.textContent = `${age} years of being incredible! May your special day be as wonderful as you are!`;
             }
         }
-        
+
+        resetBirthdayGame();
         overlay.classList.add('show');
-        startConfetti();
+        startBirthdayGame();
     }
 }
 
@@ -552,7 +532,436 @@ function closeBirthdayOverlay() {
     if (overlay) {
         overlay.classList.remove('show');
         stopConfetti();
+        stopBirthdayGame();
+        stopBirthdayTune();
     }
+}
+
+/* ─── Interactive birthday game ─────────────────────────────────
+   Stage 1: tap the candles (or "Blow them all out") to make a wish.
+   Stage 2: confetti, open the gift for a silly prize.
+   Always: pop floating balloons, tap anywhere for confetti,
+   and sparkles follow the mouse.
+──────────────────────────────────────────────────────────────── */
+const BDAY_COLORS = ['#ffd93d', '#7dd3fc', '#86efac', '#c4b5fd', '#ffb366', '#ff8fab', '#ffffff'];
+const BDAY_BALLOON_WORDS = ['Pop!', 'Zzz...', 'Pizza!', 'Nap time!', 'Yay!', 'Snack!', 'Cake!', 'Boop!', 'Donut!', 'Hooray!'];
+const BDAY_PRIZES = [
+    'One uninterrupted nap. No calls, no questions.',
+    'Unlimited pizza slices. Valid forever.',
+    'Prescription: 2 donuts, take with coffee.',
+    'Official certificate: Sleeper of the Year.',
+    'Snooze button works 10 extra times today.',
+    'One patient-free weekend. Doctor\'s orders.',
+    'Free refill on dessert, any time, any place.',
+    'A pillow upgrade. Extra fluffy, extra legal.'
+];
+
+let bdayBalloonTimer = null;
+let bdayWishDone = false;
+let bdayScore = 0;
+let bdayLastTrail = 0;
+let bdayLastPrize = -1;
+let bdayHandlersBound = false;
+
+const bdayReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ─── Sound (Web Audio, no files needed) ─────────────────────── */
+let bdayAudio = null;
+let bdaySoundOn = true;
+let bdayTuneGain = null;
+
+// [frequency Hz, length in beats] - "Happy Birthday to You"
+const BDAY_TUNE = [
+    [392, 0.75], [392, 0.25], [440, 1], [392, 1], [523.25, 1], [493.88, 2],
+    [392, 0.75], [392, 0.25], [440, 1], [392, 1], [587.33, 1], [523.25, 2],
+    [392, 0.75], [392, 0.25], [783.99, 1], [659.25, 1], [523.25, 1], [493.88, 1], [440, 2],
+    [698.46, 0.75], [698.46, 0.25], [659.25, 1], [523.25, 1], [587.33, 1], [523.25, 2.5]
+];
+
+function bdayCtx() {
+    if (!bdayAudio) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        bdayAudio = new AC();
+    }
+    if (bdayAudio.state === 'suspended') bdayAudio.resume();
+    return bdayAudio;
+}
+
+// One soft music-box style note
+function bdayNote(ctx, dest, freq, start, dur, vol) {
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(vol, start + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    gain.connect(dest);
+
+    const o1 = ctx.createOscillator();
+    o1.type = 'triangle';
+    o1.frequency.value = freq;
+    o1.connect(gain);
+    o1.start(start);
+    o1.stop(start + dur + 0.05);
+
+    const o2 = ctx.createOscillator();
+    const g2 = ctx.createGain();
+    g2.gain.value = 0.35;
+    o2.type = 'sine';
+    o2.frequency.value = freq * 2;
+    o2.connect(g2);
+    g2.connect(gain);
+    o2.start(start);
+    o2.stop(start + dur + 0.05);
+}
+
+function playBirthdayTune() {
+    if (!bdaySoundOn) return;
+    const ctx = bdayCtx();
+    if (!ctx) return;
+    stopBirthdayTune();
+
+    bdayTuneGain = ctx.createGain();
+    bdayTuneGain.gain.value = 1;
+    bdayTuneGain.connect(ctx.destination);
+
+    const beat = 0.4;
+    let t = ctx.currentTime + 0.15;
+    BDAY_TUNE.forEach(([freq, beats]) => {
+        bdayNote(ctx, bdayTuneGain, freq, t, Math.max(beats * beat * 0.95, 0.2), 0.2);
+        t += beats * beat;
+    });
+}
+
+function stopBirthdayTune() {
+    if (bdayTuneGain && bdayAudio) {
+        const g = bdayTuneGain;
+        g.gain.setTargetAtTime(0, bdayAudio.currentTime, 0.05);
+        setTimeout(() => { try { g.disconnect(); } catch (e) { /* already gone */ } }, 400);
+    }
+    bdayTuneGain = null;
+}
+
+// Tiny effects: 'pop' for balloons, 'chime' for the gift, 'puff' for candles
+function bdaySfx(kind) {
+    if (!bdaySoundOn) return;
+    const ctx = bdayCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    if (kind === 'chime') {
+        [1046.5, 1318.5, 1568].forEach((f, i) => bdayNote(ctx, ctx.destination, f, now + i * 0.09, 0.5, 0.14));
+        return;
+    }
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = kind === 'pop' ? 'square' : 'sine';
+    const from = kind === 'pop' ? 700 + Math.random() * 300 : 500;
+    const to = kind === 'pop' ? 120 : 220;
+    osc.frequency.setValueAtTime(from, now);
+    osc.frequency.exponentialRampToValueAtTime(to, now + 0.12);
+    gain.gain.setValueAtTime(kind === 'pop' ? 0.12 : 0.07, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.16);
+}
+
+function syncSoundButton() {
+    const btn = document.getElementById('bdaySound');
+    if (!btn) return;
+    btn.textContent = bdaySoundOn ? 'Sound: on' : 'Sound: off';
+    btn.setAttribute('aria-pressed', String(bdaySoundOn));
+}
+
+function bdayBurst(x, y, count, colors) {
+    const palette = colors || BDAY_COLORS;
+    const total = bdayReducedMotion() ? Math.ceil(count / 3) : count;
+    for (let i = 0; i < total; i++) {
+        const p = document.createElement('div');
+        p.className = 'bday-particle';
+        p.style.left = x + 'px';
+        p.style.top = y + 'px';
+        p.style.background = palette[Math.floor(Math.random() * palette.length)];
+        p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        document.body.appendChild(p);
+
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 50 + Math.random() * 110;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 30;
+        const anim = p.animate([
+            { transform: 'translate(-50%, -50%) scale(1) rotate(0deg)', opacity: 1 },
+            { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1) rotate(${Math.random() * 540}deg)`, opacity: 1, offset: 0.55 },
+            { transform: `translate(calc(-50% + ${dx * 1.1}px), calc(-50% + ${dy + 120}px)) scale(0.6) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+        ], { duration: 900 + Math.random() * 600, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards' });
+        anim.onfinish = () => p.remove();
+    }
+}
+
+function bdayWord(x, y, text) {
+    const w = document.createElement('div');
+    w.className = 'bday-pop-word';
+    w.textContent = text;
+    w.style.left = x + 'px';
+    w.style.top = y + 'px';
+    document.body.appendChild(w);
+    setTimeout(() => w.remove(), 1200);
+}
+
+function bdayTrail(x, y) {
+    const t = document.createElement('div');
+    t.className = 'bday-trail';
+    t.style.left = x + 'px';
+    t.style.top = y + 'px';
+    t.innerHTML = '<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M50 4 L62 38 L96 50 L62 62 L50 96 L38 62 L4 50 L38 38 Z" fill="' +
+        BDAY_COLORS[Math.floor(Math.random() * 6)] + '" stroke="#2b2118" stroke-width="8" stroke-linejoin="round"/></svg>';
+    document.body.appendChild(t);
+    const anim = t.animate([
+        { transform: 'translate(-50%, -50%) scale(1) rotate(0deg)', opacity: 1 },
+        { transform: `translate(-50%, calc(-50% + 26px)) scale(0.2) rotate(${Math.random() > 0.5 ? 140 : -140}deg)`, opacity: 0 }
+    ], { duration: 650, easing: 'ease-out', fill: 'forwards' });
+    anim.onfinish = () => t.remove();
+}
+
+function bdayClearParticles() {
+    document.querySelectorAll('.bday-particle, .bday-trail, .bday-pop-word').forEach(el => el.remove());
+}
+
+function spawnBalloon(initial) {
+    const layer = document.getElementById('bdayBalloons');
+    if (!layer || layer.children.length >= 9) return;
+
+    const colors = ['#ff8fab', '#7dd3fc', '#ffd93d', '#86efac', '#c4b5fd', '#ffb366'];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const width = 56 + Math.random() * 34;
+    const duration = 8 + Math.random() * 6;
+    // On the first batch, start balloons mid-flight so the screen isn't empty
+    const delay = initial ? -(Math.random() * duration * 0.8) : 0;
+
+    const b = document.createElement('div');
+    b.className = 'bday-balloon';
+    b.style.setProperty('--x', Math.random() * 92 + '%');
+    b.style.setProperty('--w', width + 'px');
+    b.style.setProperty('--dur', duration + 's');
+    b.style.setProperty('--delay', delay + 's');
+    b.dataset.color = color;
+    b.innerHTML = '<svg viewBox="0 0 60 110" aria-hidden="true">' +
+        '<path d="M30 58 q-5 8 0 12 q5 4 0 12 q-5 6 0 14 q3 4 0 8" fill="none" stroke="#2b2118" stroke-width="2.5" stroke-linecap="round"/>' +
+        '<ellipse cx="30" cy="30" rx="25" ry="29" fill="' + color + '" stroke="#2b2118" stroke-width="4"/>' +
+        '<path d="M24 58 L30 66 L36 58 Z" fill="' + color + '" stroke="#2b2118" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<path d="M15 24 Q16 14 26 11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.85"/>' +
+        '</svg>';
+
+    b.addEventListener('animationend', (e) => { if (e.animationName === 'balloonRise') b.remove(); });
+    layer.appendChild(b);
+}
+
+function popBalloon(b, x, y) {
+    const color = b.dataset.color || '#ff8fab';
+    b.remove();
+    bdaySfx('pop');
+    bdayBurst(x, y, 16, [color, '#ffffff', '#ffd93d']);
+    bdayWord(x, y, BDAY_BALLOON_WORDS[Math.floor(Math.random() * BDAY_BALLOON_WORDS.length)]);
+
+    bdayScore++;
+    const score = document.getElementById('bdayScore');
+    if (score) {
+        score.textContent = 'Balloons popped: ' + bdayScore;
+        score.classList.add('bump');
+        setTimeout(() => score.classList.remove('bump'), 160);
+    }
+    if (bdayScore > 0 && bdayScore % 10 === 0) {
+        bdayWord(window.innerWidth / 2, window.innerHeight / 3, bdayScore + ' popped! Balloon master!');
+        for (let i = 0; i < 4; i++) {
+            setTimeout(() => bdayBurst(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.6, 22), i * 140);
+        }
+    }
+}
+
+function blowOutCandle(candle) {
+    if (!candle || candle.classList.contains('out')) return;
+    candle.classList.add('out');
+    candle.setAttribute('aria-label', 'Candle blown out');
+    bdaySfx('puff');
+
+    const rect = candle.querySelector('.flame').getBoundingClientRect();
+    bdayBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 6, ['#cfc6b8', '#ffffff', '#ffd93d']);
+
+    const left = document.querySelectorAll('#bdayCake .candle:not(.out)').length;
+    const hint = document.getElementById('bdayHint');
+    if (left > 0) {
+        if (hint) hint.textContent = left === 1 ? 'One more to go!' : `${left} candles left...`;
+    } else {
+        if (hint) hint.textContent = 'Wish made!';
+        setTimeout(celebrateBirthday, 650);
+    }
+}
+
+function celebrateBirthday() {
+    if (bdayWishDone) return;
+    const overlay = document.getElementById('birthdayOverlay');
+    if (!overlay || !overlay.classList.contains('show')) return;
+    bdayWishDone = true;
+
+    const cake = document.getElementById('bdayCake');
+    if (cake) cake.classList.add('cheer');
+
+    // Big confetti burst from several spots, then gentle falling confetti
+    const w = window.innerWidth, h = window.innerHeight;
+    [[0.2, 0.35], [0.8, 0.35], [0.5, 0.2], [0.3, 0.6], [0.7, 0.6]].forEach(([fx, fy], i) => {
+        setTimeout(() => bdayBurst(w * fx, h * fy, 30), i * 130);
+    });
+    startConfetti();
+    playBirthdayTune();
+
+    setTimeout(() => {
+        const wish = document.getElementById('bdayWish');
+        const party = document.getElementById('bdayParty');
+        if (wish) wish.hidden = true;
+        if (party) party.hidden = false;
+    }, 900);
+}
+
+function openGift() {
+    const gift = document.getElementById('bdayGift');
+    if (!gift) return;
+
+    const rect = gift.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 3;
+
+    // Pick a prize that's different from the last one
+    let idx;
+    do { idx = Math.floor(Math.random() * BDAY_PRIZES.length); } while (idx === bdayLastPrize && BDAY_PRIZES.length > 1);
+    bdayLastPrize = idx;
+
+    const prize = document.getElementById('bdayPrize');
+    const text = document.getElementById('bdayPrizeText');
+    const hint = document.getElementById('bdayGiftHint');
+    if (text) text.textContent = BDAY_PRIZES[idx];
+    if (prize) {
+        prize.hidden = false;
+        // restart the pop-in animation when opening again
+        prize.style.animation = 'none';
+        void prize.offsetWidth;
+        prize.style.animation = '';
+    }
+    if (hint) hint.textContent = 'Tap the gift again for another surprise';
+
+    gift.classList.add('open');
+
+    bdaySfx('chime');
+    bdayBurst(cx, cy, 34);
+    bdayWord(cx, cy - 30, 'Surprise!');
+}
+
+function bindBirthdayHandlers() {
+    if (bdayHandlersBound) return;
+    const overlay = document.getElementById('birthdayOverlay');
+    if (!overlay) return;
+    bdayHandlersBound = true;
+
+    // Browsers only allow audio after a user gesture, so unlock on the first touch/click
+    overlay.addEventListener('pointerdown', () => bdayCtx(), { passive: true });
+    overlay.addEventListener('keydown', () => bdayCtx(), { passive: true });
+
+    const soundBtn = document.getElementById('bdaySound');
+    if (soundBtn) soundBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        bdaySoundOn = !bdaySoundOn;
+        if (!bdaySoundOn) stopBirthdayTune();
+        syncSoundButton();
+    });
+
+    // Candles: click, tap or press Enter / Space
+    document.querySelectorAll('#bdayCake .candle').forEach(candle => {
+        candle.addEventListener('click', (e) => { e.stopPropagation(); blowOutCandle(candle); });
+        candle.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); blowOutCandle(candle); }
+        });
+    });
+
+    // Blow them all out, one after the other
+    const blow = document.getElementById('bdayBlowBtn');
+    if (blow) blow.addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.querySelectorAll('#bdayCake .candle:not(.out)').forEach((c, i) => {
+            setTimeout(() => blowOutCandle(c), i * 220);
+        });
+    });
+
+    const gift = document.getElementById('bdayGift');
+    if (gift) gift.addEventListener('click', (e) => { e.stopPropagation(); openGift(); });
+
+    // Balloons: pop on click / tap
+    const layer = document.getElementById('bdayBalloons');
+    if (layer) layer.addEventListener('click', (e) => {
+        const b = e.target.closest('.bday-balloon');
+        if (b) { e.stopPropagation(); popBalloon(b, e.clientX, e.clientY); }
+    });
+
+    // Tap anywhere else: little confetti burst
+    overlay.addEventListener('click', (e) => {
+        if (e.target.closest('button, .candle, .bday-balloon')) return;
+        bdayBurst(e.clientX, e.clientY, 14);
+    });
+
+    // Sparkle trail that follows the mouse
+    overlay.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || bdayReducedMotion()) return;
+        const now = performance.now();
+        if (now - bdayLastTrail < 45) return;
+        bdayLastTrail = now;
+        bdayTrail(e.clientX, e.clientY);
+    });
+}
+
+function resetBirthdayGame() {
+    bdayWishDone = false;
+    bdayScore = 0;
+    bindBirthdayHandlers();
+    bdayClearParticles();
+    stopBirthdayTune();
+    bdaySoundOn = true; // sound is always on by default each time the overlay opens
+    syncSoundButton();
+
+    document.querySelectorAll('#bdayCake .candle').forEach((c, i) => {
+        c.classList.remove('out');
+        c.setAttribute('aria-label', 'Blow out candle ' + (i + 1));
+    });
+    const cake = document.getElementById('bdayCake');
+    if (cake) cake.classList.remove('cheer');
+    const hint = document.getElementById('bdayHint');
+    if (hint) hint.textContent = 'Make a wish, then tap the candles to blow them out!';
+    const wish = document.getElementById('bdayWish');
+    const party = document.getElementById('bdayParty');
+    if (wish) wish.hidden = false;
+    if (party) party.hidden = true;
+
+    const gift = document.getElementById('bdayGift');
+    if (gift) gift.classList.remove('open');
+    const prize = document.getElementById('bdayPrize');
+    if (prize) prize.hidden = true;
+    const giftHint = document.getElementById('bdayGiftHint');
+    if (giftHint) giftHint.textContent = 'Tap the gift to open it';
+
+    const score = document.getElementById('bdayScore');
+    if (score) score.textContent = 'Balloons popped: 0';
+    const layer = document.getElementById('bdayBalloons');
+    if (layer) layer.innerHTML = '';
+}
+
+function startBirthdayGame() {
+    if (bdayReducedMotion()) return;
+    for (let i = 0; i < 6; i++) spawnBalloon(true);
+    bdayBalloonTimer = setInterval(() => spawnBalloon(false), 1100);
+}
+
+function stopBirthdayGame() {
+    if (bdayBalloonTimer) { clearInterval(bdayBalloonTimer); bdayBalloonTimer = null; }
+    bdayClearParticles();
 }
 
 // Create confetti effect for birthday
@@ -561,10 +970,10 @@ let confettiInterval = null;
 function createBirthdayConfetti() {
     const confettiContainer = document.querySelector('.birthday-confetti');
     if (!confettiContainer) return;
-    
-    const colors = ['#ffffff', '#0ea5e9', '#06b6d4', '#f59e0b', '#fbbf24', '#ec4899'];
+
+    const colors = ['#ffd93d', '#7dd3fc', '#86efac', '#c4b5fd', '#ffb366', '#ffffff'];
     const confettiCount = 50;
-    
+
     for (let i = 0; i < confettiCount; i++) {
         const confetti = document.createElement('div');
         confetti.style.position = 'absolute';
@@ -575,23 +984,24 @@ function createBirthdayConfetti() {
         confetti.style.top = '-10px';
         confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
         confetti.style.pointerEvents = 'none';
-        confetti.style.opacity = '0.9';
+        confetti.style.border = '2px solid #2b2118';
+        confetti.style.opacity = '0.95';
         confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
-        
+
         confettiContainer.appendChild(confetti);
-        
+
         const animationDuration = Math.random() * 3 + 2;
         const animationDelay = Math.random() * 2;
         const horizontalMovement = (Math.random() - 0.5) * 200;
-        
+
         confetti.style.transition = `all ${animationDuration}s ease-out ${animationDelay}s`;
-        
+
         setTimeout(() => {
             confetti.style.top = '100vh';
             confetti.style.transform = `translateX(${horizontalMovement}px) rotate(${Math.random() * 720}deg)`;
             confetti.style.opacity = '0';
         }, 100);
-        
+
         setTimeout(() => {
             if (confetti.parentNode) {
                 confetti.remove();
@@ -600,7 +1010,6 @@ function createBirthdayConfetti() {
     }
 }
 
-// Start continuous confetti
 function startConfetti() {
     createBirthdayConfetti();
     confettiInterval = setInterval(() => {
@@ -613,7 +1022,6 @@ function startConfetti() {
     }, 2000);
 }
 
-// Stop confetti
 function stopConfetti() {
     if (confettiInterval) {
         clearInterval(confettiInterval);
@@ -623,13 +1031,14 @@ function stopConfetti() {
 
 // Initialize everything when page loads
 document.addEventListener('DOMContentLoaded', function() {
-    // Update statuses initially and periodically
     updateStatuses();
     updateFooterStatus();
     setInterval(updateStatuses, 5000);
-    setInterval(updateFooterStatus, 60000); // Update every minute
-    
-    // Initialize all features
+    setInterval(updateFooterStatus, 60000);
+
+    // Display testimonials before scroll animation observer runs so cards animate in
+    displayTestimonials();
+
     initScrollAnimations();
     initNavigation();
     initMobileMenu();
@@ -639,52 +1048,52 @@ document.addEventListener('DOMContentLoaded', function() {
     initNavbarScroll();
     addServiceCardEffects();
     makeSleepingDocInteractive();
-    
-    // Start rotating subtitle
-    rotateSubtitle();
-    
-    // Display testimonials
-    displayTestimonials();
-    
-    // Set favicon
-    setFavicon();
-    
-    // Check for birthday
-    checkBirthday();
-    
-    // Set footer year dynamically
-    setFooterYear();
-    
-    // Add funny hover effect to logo
+
+    // Logo hover: the badge cycles through hand-drawn food doodles
     const logo = document.querySelector('.logo');
     if (logo) {
-        logo.addEventListener('mouseenter', function() {
-            const emoji = this.querySelector('.emoji');
-            if (emoji) {
-                const emojis = ['👩‍⚕️', '😴', '🍕', '👩‍⚕️'];
-                let index = 0;
-                const interval = setInterval(() => {
-                    emoji.textContent = emojis[index];
-                    index = (index + 1) % emojis.length;
-                }, 200);
-                
-                this.addEventListener('mouseleave', function() {
-                    clearInterval(interval);
-                    emoji.textContent = '👩‍⚕️';
-                }, { once: true });
+        const useEl = logo.querySelector('#logoBadge use');
+        const defaultDoodle = '#doodle-woman-doctor';
+        const foodDoodles = ['#doodle-pizza', '#doodle-burger', '#doodle-donut', '#doodle-croissant', '#doodle-apple', '#doodle-mug'];
+        let foodInterval = null;
+
+        const stopFood = () => {
+            if (foodInterval) {
+                clearInterval(foodInterval);
+                foodInterval = null;
             }
+            if (useEl) useEl.setAttribute('href', defaultDoodle);
+        };
+
+        logo.addEventListener('mouseenter', () => {
+            if (!useEl || foodInterval) return;
+            let index = 0;
+            useEl.setAttribute('href', foodDoodles[index]);
+            foodInterval = setInterval(() => {
+                index = (index + 1) % foodDoodles.length;
+                useEl.setAttribute('href', foodDoodles[index]);
+            }, 350);
         });
+        logo.addEventListener('mouseleave', stopFood);
     }
-    
-    // Add click effect to section titles
+
+    rotateSubtitle();
+    setFavicon();
+    checkBirthday();
+    setFooterYear();
+
+    // Stamp a hand-drawn doodle on section title click
     document.querySelectorAll('.section-title').forEach(title => {
         title.addEventListener('click', function() {
-            const emojis = ['😴', '🍕', '👩‍⚕️', '💚'];
-            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
-            const originalText = this.textContent.replace(/\s*[😴🍕👩‍⚕️💚]\s*$/, '');
-            this.textContent = originalText + ' ' + randomEmoji;
+            if (this.querySelector('.title-stamp')) return;
+            const doodleIds = ['#doodle-pillow', '#doodle-pizza', '#doodle-doctor', '#doodle-heart'];
+            const randomId = doodleIds[Math.floor(Math.random() * doodleIds.length)];
+            const stamp = document.createElement('span');
+            stamp.className = 'title-stamp';
+            stamp.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><use href="${randomId}"/></svg>`;
+            this.appendChild(stamp);
             setTimeout(() => {
-                this.textContent = originalText;
+                stamp.remove();
             }, 1000);
         });
     });
@@ -694,22 +1103,20 @@ document.addEventListener('DOMContentLoaded', function() {
 function initMobileMenu() {
     const menuToggle = document.querySelector('.mobile-menu-toggle');
     const navLinks = document.querySelector('.nav-links');
-    
+
     if (menuToggle && navLinks) {
         menuToggle.addEventListener('click', function() {
             menuToggle.classList.toggle('active');
             navLinks.classList.toggle('active');
         });
-        
-        // Close menu when clicking on a link
+
         navLinks.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
                 menuToggle.classList.remove('active');
                 navLinks.classList.remove('active');
             });
         });
-        
-        // Close menu when clicking outside
+
         document.addEventListener('click', function(e) {
             if (!menuToggle.contains(e.target) && !navLinks.contains(e.target)) {
                 menuToggle.classList.remove('active');
@@ -722,7 +1129,7 @@ function initMobileMenu() {
 // Back to top button
 function initBackToTop() {
     const backToTopBtn = document.getElementById('backToTop');
-    
+
     if (backToTopBtn) {
         window.addEventListener('scroll', function() {
             if (window.pageYOffset > 300) {
@@ -731,7 +1138,7 @@ function initBackToTop() {
                 backToTopBtn.classList.remove('visible');
             }
         });
-        
+
         backToTopBtn.addEventListener('click', function() {
             window.scrollTo({
                 top: 0,
@@ -744,12 +1151,11 @@ function initBackToTop() {
 // Hide scroll indicator when scrolling
 function initScrollIndicator() {
     const scrollIndicator = document.querySelector('.scroll-indicator');
-    
+
     if (scrollIndicator) {
-        let lastScroll = 0;
         window.addEventListener('scroll', function() {
             const currentScroll = window.pageYOffset;
-            
+
             if (currentScroll > 100) {
                 scrollIndicator.style.opacity = '0';
                 scrollIndicator.style.visibility = 'hidden';
@@ -757,8 +1163,6 @@ function initScrollIndicator() {
                 scrollIndicator.style.opacity = '0.9';
                 scrollIndicator.style.visibility = 'visible';
             }
-            
-            lastScroll = currentScroll;
         });
     }
 }
@@ -766,11 +1170,10 @@ function initScrollIndicator() {
 // Add navbar scroll effect
 function initNavbarScroll() {
     const navbar = document.querySelector('.navbar');
-    let lastScroll = 0;
-    
+
     window.addEventListener('scroll', function() {
         const currentScroll = window.pageYOffset;
-        
+
         if (navbar) {
             if (currentScroll > 50) {
                 navbar.classList.add('scrolled');
@@ -778,19 +1181,8 @@ function initNavbarScroll() {
                 navbar.classList.remove('scrolled');
             }
         }
-        
-        lastScroll = currentScroll;
     });
 }
-
-// Add parallax effect to hero on scroll
-window.addEventListener('scroll', function() {
-    const hero = document.querySelector('.hero');
-    const scrolled = window.pageYOffset;
-    if (hero && scrolled < hero.offsetHeight) {
-        hero.style.transform = `translateY(${scrolled * 0.5}px)`;
-    }
-});
 
 // Set footer year dynamically
 function setFooterYear() {
@@ -803,20 +1195,20 @@ function setFooterYear() {
 function initActiveNavLink() {
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-links a');
-    
+
     window.addEventListener('scroll', function() {
         let current = '';
         const scrollPosition = window.pageYOffset + 200;
-        
+
         sections.forEach(section => {
             const sectionTop = section.offsetTop;
             const sectionHeight = section.clientHeight;
-            
+
             if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
                 current = section.getAttribute('id');
             }
         });
-        
+
         navLinks.forEach(link => {
             link.classList.remove('active');
             if (link.getAttribute('href') === `#${current}`) {
