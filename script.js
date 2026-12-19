@@ -131,11 +131,12 @@ function handleSubmit(event) {
 
     const randomMessage = messages[Math.floor(Math.random() * messages.length)];
 
-    // Add confetti effect
-    addConfettiEffect();
+    const button = form.querySelector('.submit-btn');
+
+    // Confetti pops out of the Send button
+    addConfettiEffect(button);
 
     // Show a funny confirmation with better UX
-    const button = form.querySelector('.submit-btn');
     const originalText = button.textContent;
     button.textContent = 'Sending...';
     button.disabled = true;
@@ -409,35 +410,94 @@ function displayTestimonials() {
 }
 
 // Add confetti effect on form submission
-function addConfettiEffect() {
+// Two parts: a cannon-style pop from the button, then a gentle flutter from above.
+function addConfettiEffect(originEl) {
     const colors = ['#ffd93d', '#ff8fab', '#7dd3fc', '#86efac', '#c4b5fd', '#ffb366'];
-    const confettiCount = 50;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const rand = (a, b) => a + Math.random() * (b - a);
 
-    for (let i = 0; i < confettiCount; i++) {
-        const confetti = document.createElement('div');
-        confetti.style.position = 'fixed';
-        confetti.style.width = '10px';
-        confetti.style.height = '10px';
-        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-        confetti.style.left = Math.random() * 100 + '%';
-        confetti.style.top = '-10px';
-        confetti.style.borderRadius = '50%';
-        confetti.style.border = '2px solid #2b2118';
-        confetti.style.pointerEvents = 'none';
-        confetti.style.zIndex = '9999';
-        confetti.style.transition = 'all 2s ease-out';
+    // One hand-drawn confetti piece: circle, square, paper strip or star
+    function makePiece() {
+        const el = document.createElement('div');
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const kind = Math.floor(Math.random() * 4);
+        el.style.cssText = 'position:fixed;left:0;top:0;pointer-events:none;z-index:10002;will-change:transform,opacity;';
+        if (kind === 3) {
+            const s = rand(14, 20);
+            el.style.width = el.style.height = s + 'px';
+            el.innerHTML = '<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M50 4 L62 38 L96 50 L62 62 L50 96 L38 62 L4 50 L38 38 Z" fill="' +
+                color + '" stroke="#2b2118" stroke-width="9" stroke-linejoin="round"/></svg>';
+        } else {
+            const w = kind === 2 ? rand(5, 7) : rand(9, 13);
+            const h = kind === 2 ? rand(14, 20) : w;
+            el.style.width = w + 'px';
+            el.style.height = h + 'px';
+            el.style.background = color;
+            el.style.border = '2px solid #2b2118';
+            el.style.borderRadius = kind === 0 ? '50%' : '2px';
+            el.style.boxSizing = 'content-box';
+        }
+        document.body.appendChild(el);
+        return el;
+    }
 
-        document.body.appendChild(confetti);
+    // 1. Cannon pop from the button: shoots up and out, then falls with gravity
+    const rect = originEl && originEl.getBoundingClientRect ? originEl.getBoundingClientRect() : null;
+    const ox = rect ? rect.left + rect.width / 2 : W / 2;
+    const oy = rect ? rect.top + rect.height / 2 : H * 0.6;
+    const burstCount = reduced ? 16 : 70;
+    const steps = 22;
 
-        setTimeout(() => {
-            confetti.style.top = '100vh';
-            confetti.style.transform = `translateX(${(Math.random() - 0.5) * 200}px) rotate(${Math.random() * 360}deg)`;
-            confetti.style.opacity = '0';
-        }, 10);
+    for (let i = 0; i < burstCount; i++) {
+        const el = makePiece();
+        const angle = (-90 + rand(-65, 65)) * Math.PI / 180;
+        const speed = rand(260, 640);               // px per second
+        const vx = Math.cos(angle) * speed;
+        const vy = Math.sin(angle) * speed;
+        const gravity = 900;                        // px per second squared
+        const duration = rand(1500, 2400);
+        const spin = rand(-900, 900);
+        const frames = [];
+        for (let s = 0; s <= steps; s++) {
+            const p = s / steps;
+            const t = (p * duration) / 1000;
+            const x = ox + vx * t * 0.9;            // a little air drag sideways
+            const y = oy + vy * t + 0.5 * gravity * t * t;
+            frames.push({
+                transform: `translate(${x}px, ${y}px) rotate(${spin * p}deg)`,
+                opacity: p > 0.8 ? (1 - p) / 0.2 : 1,
+                offset: p
+            });
+        }
+        const anim = el.animate(frames, { duration, easing: 'linear', fill: 'forwards' });
+        anim.onfinish = () => el.remove();
+    }
 
-        setTimeout(() => {
-            confetti.remove();
-        }, 2100);
+    // 2. Gentle flutter from above, swaying side to side across the whole screen
+    if (reduced) return;
+    const rainCount = 45;
+    for (let i = 0; i < rainCount; i++) {
+        const el = makePiece();
+        const startX = rand(0, W);
+        const sway = rand(25, 70);
+        const cycles = rand(1.5, 3);
+        const duration = rand(2600, 4200);
+        const delay = rand(250, 1400);
+        const spin = rand(-540, 540);
+        const frames = [];
+        for (let s = 0; s <= 24; s++) {
+            const p = s / 24;
+            frames.push({
+                transform: `translate(${startX + Math.sin(p * cycles * Math.PI * 2) * sway}px, ${-30 + p * (H + 60)}px) rotate(${spin * p}deg)`,
+                opacity: p > 0.85 ? (1 - p) / 0.15 : 1,
+                offset: p
+            });
+        }
+        // staggered start (parked just above the screen) so it reads as a wave
+        const anim = el.animate(frames, { duration, delay, easing: 'linear', fill: 'both' });
+        anim.onfinish = () => el.remove();
     }
 }
 
